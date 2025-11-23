@@ -1,0 +1,144 @@
+from src.features import load_training_data
+from xgboost import XGBRegressor, plot_importance
+from sklearn.metrics import mean_absolute_error, mean_absolute_percentage_error
+import matplotlib.pyplot as plt
+import pandas as pd
+import numpy as np
+
+def train():
+    # 1. โหลดข้อมูล
+    df = load_training_data()
+    if df is None: return
+
+    print("⚙️ Engineering Advanced Features...")
+
+    # --- Feature Engineering (Advanced) ---
+    df['volatility_5'] = df['thb_usd'].rolling(window=5).std()
+    df['volatility_20'] = df['thb_usd'].rolling(window=20).std()
+    df['gold_oil_ratio'] = df['gold'] / df['oil']
+    df['bond_dxy_ratio'] = df['bond_yield'] / df['dxy']
+    df['dist_sma20'] = (df['thb_usd'] - df['sma_50']) / df['sma_50']
+
+    # --- Target ---
+    df['target_diff'] = df['thb_usd'].diff()
+
+    # --- Shift Features (Prevent Leakage) ---
+    feature_cols = [
+        'gold', 'oil', 'bond_yield', 'dxy', 'sp500', 'set_index', 
+        'rsi', 'macd', 'sma_50', 'pct_change',
+        'volatility_5', 'volatility_20',
+        'gold_oil_ratio', 'bond_dxy_ratio',
+        'dist_sma20'
+    ]
+    
+    for col in feature_cols:
+        df[col] = df[col].shift(1)
+
+    df = df.dropna()
+
+    # Select Features
+    final_features = feature_cols + ['lag_1', 'lag_7', 'day_of_week', 'month', 'is_holiday_th']
+    X = df[final_features]
+    y = df['target_diff']
+    
+    # Split Data
+    cutoff_date = "2024-01-01"
+    X_train = X.loc[X.index < cutoff_date]
+    y_train = y.loc[y.index < cutoff_date]
+    X_test = X.loc[X.index >= cutoff_date]
+    y_test = y.loc[y.index >= cutoff_date]
+    
+    print(f"📌 Split Date: {cutoff_date}")
+    print(f"   Train: {len(X_train)} | Test: {len(X_test)}")
+    
+    # 4. Train Model
+    print("🚀 Training XGBoost (Checking Overfit)...")
+    model = XGBRegressor(
+        n_estimators=2000, 
+        learning_rate=0.005, 
+        max_depth=9, 
+        min_child_weight=1,
+        subsample=0.8, 
+        colsample_bytree=0.8,
+        reg_alpha=0.1, 
+        reg_lambda=1.0, 
+        n_jobs=-1, 
+        early_stopping_rounds=50
+    )
+    
+    model.fit(
+        X_train, y_train, 
+        eval_set=[(X_train, y_train), (X_test, y_test)], 
+        verbose=False
+    )
+    
+    # 5. วัดผลเปรียบเทียบ (Overfitting Check)
+    
+    # --- A. วัดผล Training Set (ดูว่าจำแม่นแค่ไหน) ---
+    pred_diff_train = model.predict(X_train)
+    base_price_train = X_train['lag_1']
+    pred_price_train = base_price_train + pred_diff_train
+    actual_price_train = df.loc[X_train.index, 'thb_usd']
+    train_mape = mean_absolute_percentage_error(actual_price_train, pred_price_train)
+
+    # --- B. วัดผล Test Set (ดูว่าทำข้อสอบจริงได้ไหม) ---
+    pred_diff_test = model.predict(X_test)
+    base_price_test = X_test['lag_1']
+    pred_price_test = base_price_test + pred_diff_test
+    actual_price_test = df.loc[X_test.index, 'thb_usd']
+    test_mape = mean_absolute_percentage_error(actual_price_test, pred_price_test)
+    test_mae = mean_absolute_error(actual_price_test, pred_price_test)
+    
+    # Direction Accuracy (Test)
+    direction_acc = (np.sign(pred_diff_test) == np.sign(y_test)).mean()
+
+    print("-" * 50)
+    print(f"🏆 Overfitting Check Results:")
+    print(f"   Train MAPE: {train_mape * 100:.4f}%  (เกรดตอนเรียน)")
+    print(f"   Test  MAPE: {test_mape * 100:.4f}%  (เกรดตอนสอบจริง)")
+    
+    gap = test_mape - train_mape
+    print(f"   Gap       : {gap * 100:.4f}%")
+    
+    if train_mape < (test_mape / 2):
+        print("⚠️  Warning: Gap สูงเกิน 2 เท่า -> มีแนวโน้ม Overfitting (จำข้อสอบ)")
+    else:
+        print("✅ Status: Normal (Gap อยู่ในเกณฑ์รับได้สำหรับ Time Series)")
+        
+    print("-" * 50)
+    print(f"🎯 Final Performance:")
+    print(f"   Accuracy: {direction_acc * 100:.2f}%")
+    print(f"   Error (MAE): {test_mae:.4f} THB")
+    print("-" * 50)
+    
+    # Plot
+    try:
+        zoom_days = 90
+        last_actual = actual_price_test[-zoom_days:]
+        last_pred = pred_price_test[-zoom_days:]
+        
+        plt.figure(figsize=(15, 7))
+        plt.plot(last_actual.index, last_actual, label='Actual', color='blue')
+        plt.plot(last_actual.index, last_pred, label='Predicted', color='red', linestyle='--')
+        plt.title(f"XGBoost Prediction (Test Set)")
+        plt.legend()
+        plt.grid(True, alpha=0.3)
+        plt.show()
+    except: pass
+
+if __name__ == "__main__":
+    train()
+
+
+
+
+🏆 Overfitting Check Results:
+   Train MAPE: 0.2962%  (เกรดตอนเรียน)
+   Test  MAPE: 0.3836%  (เกรดตอนสอบจริง)
+   Gap       : 0.0874%
+✅ Status: Normal (Gap อยู่ในเกณฑ์รับได้สำหรับ Time Series)
+--------------------------------------------------
+🎯 Final Performance:
+   Accuracy: 52.73%
+   Error (MAE): 0.1311 THB
+--------------------------------------------------

@@ -1,0 +1,15 @@
+pandas
+numpy
+yfinance
+sqlalchemy
+psycopg2-binary
+python-dotenv
+scikit-learn
+xgboost
+torch
+pytorch-forecasting
+matplotlib
+holidays
+lightning
+ta
+# สำหรับ TFT ต้องใช้ pytorch-forecasting
