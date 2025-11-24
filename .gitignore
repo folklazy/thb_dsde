@@ -2,3 +2,5 @@ venv/
 checkpoints/
 lightning_logs/
 .env
+test/
+savefile/
