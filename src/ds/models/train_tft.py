@@ -21,7 +21,7 @@ EPOCHS = 50
 LEARNING_RATE = 0.001
 
 # --- 1. Load Data (From Gold Layer) ---
-def load_gold_data():
+def load_feature_data():
     engine = get_engine()
     if not engine: return None
     print("📥 Loading data from Gold Layer (feature_data)...")
@@ -39,7 +39,7 @@ def load_gold_data():
 
 def train():
     # Load
-    df = load_gold_data()
+    df = load_feature_data()
     if df is None: return
 
     # --- 2. Prepare Data ---
@@ -133,10 +133,13 @@ def train():
     )
 
     # --- 6. Train ---
-    print(f"🚀 Training TFT on GPU ({EPOCHS} Epochs)...")
+    # Check GPU
+    accelerator = "gpu" if torch.cuda.is_available() else "cpu"
+    print(f"🚀 Training TFT on {accelerator.upper()} ({EPOCHS} Epochs)...")
+
     trainer = pl.Trainer(
         max_epochs=EPOCHS,
-        accelerator="gpu", devices=1,
+        accelerator=accelerator, devices=1,
         enable_model_summary=True,
         gradient_clip_val=0.1,
         callbacks=[

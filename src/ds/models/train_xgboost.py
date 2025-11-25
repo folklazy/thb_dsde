@@ -106,18 +106,32 @@ def train():
     
     # --- Train ---
     print(f"🚀 Training XGBoost (Train: {len(X_train)} | Val: {len(X_val)} | Test: {len(X_test)})...")
-    model = XGBRegressor(**BEST_PARAMS)
-    model.fit(
-        X_train, y_train, 
-        eval_set=[(X_train, y_train), (X_val, y_val)], 
-        verbose=False
-    )
+    
+    # Check GPU
+    try:
+        import torch
+        if torch.cuda.is_available():
+            print(f"   👉 GPU Detected: {torch.cuda.get_device_name(0)}")
+        else:
+            print("   ⚠️ GPU not detected by PyTorch (XGBoost might still work if configured).")
+    except ImportError:
+        pass
+
+    try:
+        model = XGBRegressor(**BEST_PARAMS)
+        model.fit(
+            X_train, y_train, 
+            eval_set=[(X_train, y_train), (X_val, y_val)], 
+            verbose=False
+        )
+    except Exception as e:
+        print(f"❌ Training Failed: {e}")
+        return
     
     # --- Evaluate (Deep Check) ---
     # เราต้องดึงราคาจริง (thb_usd) จาก DB มาเทียบ (ไม่ใช่ Diff)
     # แต่ใน Gold Table เราไม่ได้ดึง thb_usd มา (เรามีแต่ target_diff และ lag_1)
     # ดังนั้น: Actual Price(t) = Lag1(t) + Target_Diff(t)
-    
     # 1. Train Metrics
     y_true_train = X_train['lag_1'] + y_train
     train_mape, _, train_acc, _ = calculate_metrics(model, X_train, y_true_train, X_train['lag_1'])

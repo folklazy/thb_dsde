@@ -9,7 +9,7 @@ from torch.optim.lr_scheduler import ReduceLROnPlateau
 from src.de.utils.db_connector import get_engine
 
 # --- Config ---
-SEQUENCE_LENGTH = 60 # ลดลงให้ match กับโมเดลอื่น
+SEQUENCE_LENGTH = 60
 HIDDEN_SIZE = 128
 NUM_LAYERS = 2
 EPOCHS = 300
@@ -17,19 +17,25 @@ LEARNING_RATE = 0.001
 VAL_START_DATE = "2023-01-01"
 TEST_START_DATE = "2024-01-01"
 
-# --- Load Data ---
-def load_gold_data():
+# --- Load Data from Gold Layer Directly ---
+def load_feature_data():
     engine = get_engine()
     if not engine: return None
     print("📥 Loading data from Gold Layer (feature_data)...")
     
+    # ดึงข้อมูลทั้งหมดจากตาราง Gold
     query = "SELECT * FROM feature_data ORDER BY record_date ASC"
     
-    df = pd.read_sql(query, engine)
-    df['record_date'] = pd.to_datetime(df['record_date'])
-    df = df.drop_duplicates(subset=['record_date'], keep='last')
-    df = df.set_index('record_date')
-    return df
+    try:
+        df = pd.read_sql(query, engine)
+        df['record_date'] = pd.to_datetime(df['record_date'])
+        # ลบข้อมูลซ้ำ (ถ้ามี)
+        df = df.drop_duplicates(subset=['record_date'], keep='last')
+        df = df.set_index('record_date')
+        return df
+    except Exception as e:
+        print(f"❌ Error loading data: {e}")
+        return None
 
 class LSTMModel(nn.Module):
     def __init__(self, input_size, hidden_size, num_layers, output_size=1):
@@ -57,63 +63,100 @@ def create_sequences(input_data, target_data, seq_length):
 
 def train():
     # 1. Load Data
-    df = load_gold_data()
+    df = load_feature_data()
     if df is None: return
 
-    # 2. Features
+    # 2. Select Features (ที่มีอยู่ใน Gold Table)
     feature_cols = [
         'gold', 'oil', 'bond_yield', 'dxy', 'sp500', 'set_index', 
         'rsi', 'macd', 'pct_change',
         'volatility_5', 'volatility_20',
         'gold_oil_ratio', 'bond_dxy_ratio', 'dist_sma20',
-        'lag_1', 'lag_7',
-        'day_of_week', 'month', 'is_holiday_th'
+        'lag_1', 'lag_7'
     ]
+    # กรองเฉพาะที่มีจริง
     feature_cols = [c for c in feature_cols if c in df.columns]
+    
     target_col = 'target_diff'
     
-    # 3. Scaling
+    # 3. Scaling (จำเป็นสำหรับ LSTM)
     scaler_x = MinMaxScaler()
     scaler_y = MinMaxScaler()
     
-    scaled_x = scaler_x.fit_transform(df[feature_cols])
-    scaled_y = scaler_y.fit_transform(df[[target_col]])
-    
-    # Split Data (3-Way like XGBoost/TFT)
+    # 4. Split Data (Train / Val / Test)
     dates = df.index
-    train_mask = dates < VAL_START_DATE
-    # Train+Val mask for training
-    train_val_mask = dates < TEST_START_DATE 
+    
+    # Train+Val Mask (สำหรับเทรน)
+    train_val_mask = dates < TEST_START_DATE
+    
+    # Test Mask (สำหรับสอบ)
     test_mask = dates >= TEST_START_DATE
     
-    X_train_val = scaled_x[train_val_mask]
-    y_train_val = scaled_y[train_val_mask]
+    # Train Mask เฉยๆ (สำหรับเช็ค Overfit)
+    train_only_mask = dates < VAL_START_DATE
     
-    X_test_raw = scaled_x[test_mask]
-    y_test_raw = scaled_y[test_mask]
+    # --- [FIXED] Data Leakage Prevention ---
+    # Fit Scaler เฉพาะ Train Set เท่านั้น
+    X_train_val_raw = df.loc[train_val_mask, feature_cols].values
+    y_train_val_raw = df.loc[train_val_mask, [target_col]].values
     
-    # Split for Overfitting Check (Train Only vs Test)
-    X_train_only = scaled_x[train_mask]
-    y_train_only = scaled_y[train_mask]
+    scaler_x.fit(X_train_val_raw)
+    scaler_y.fit(y_train_val_raw)
     
-    print(f"📌 Split Info: Train+Val={len(X_train_val)}, Test={len(X_test_raw)}")
+    # Transform ข้อมูลทั้งหมด
+    scaled_x_all = scaler_x.transform(df[feature_cols].values)
+    scaled_y_all = scaler_y.transform(df[[target_col]].values)
+    
+    # --- [FIXED] Sequence Gap Handling ---
+    # เตรียมข้อมูลสำหรับ Test โดยต้องรวม Lookback (60 วันก่อนหน้า)
+    # หา index ของวันแรกที่จะ Test
+    test_start_idx = np.where(test_mask)[0][0]
+    
+    # ถอยหลังไป SEQUENCE_LENGTH วัน เพื่อให้ทำนายวันแรกของ Test ได้
+    lookback_start_idx = max(0, test_start_idx - SEQUENCE_LENGTH)
+    
+    # ข้อมูลสำหรับสร้าง Test Sequence (รวม Lookback แล้ว)
+    X_test_with_lookback = scaled_x_all[lookback_start_idx:]
+    y_test_with_lookback = scaled_y_all[lookback_start_idx:]
+    
+    # ข้อมูล Train (ใช้แบบเดิมได้เลยเพราะเริ่มจาก 0)
+    X_train_val = scaled_x_all[train_val_mask]
+    y_train_val = scaled_y_all[train_val_mask]
+    
+    print("-" * 50)
+    print(f"📌 Split Info:")
+    print(f"   Train+Val Set: {len(X_train_val)} rows")
+    print(f"   Test Set (Raw): {np.sum(test_mask)} rows")
+    print("-" * 50)
     
     # 5. Create Sequences
-    # สำหรับ Train (ใช้ Train+Val)
+    # Train Sequence
     X_train, y_train = create_sequences(X_train_val, y_train_val, SEQUENCE_LENGTH)
-    # สำหรับ Test
-    X_test, y_test = create_sequences(X_test_raw, y_test_raw, SEQUENCE_LENGTH)
-    # สำหรับ Check Overfitting (Train Only)
-    X_train_chk, _ = create_sequences(X_train_only, y_train_only, SEQUENCE_LENGTH)
+    
+    # Test Sequence (สร้างจากข้อมูลที่มี Lookback)
+    X_test, y_test = create_sequences(X_test_with_lookback, y_test_with_lookback, SEQUENCE_LENGTH)
+    
+    # Check Sequence (สำหรับวัดผล Train กลับ)
+    train_only_indices = np.where(train_only_mask)[0]
+    X_chk_raw = scaled_x_all[train_only_indices]
+    y_chk_raw = scaled_y_all[train_only_indices]
+    X_chk, y_chk = create_sequences(X_chk_raw, y_chk_raw, SEQUENCE_LENGTH)
     
     # Convert to Tensor
-    device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
+    if torch.cuda.is_available():
+        device = torch.device('cuda')
+        print(f"🚀 Training on GPU: {torch.cuda.get_device_name(0)}")
+    else:
+        device = torch.device('cpu')
+        print("⚠️ CUDA not available. Training on CPU.")
+        print("   (To enable GPU, please install PyTorch with CUDA support: pip3 install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu118)")
+
     print(f"🚀 Training on {device}")
     
     X_train_t = torch.from_numpy(X_train).float().to(device)
     y_train_t = torch.from_numpy(y_train).float().to(device)
     X_test_t = torch.from_numpy(X_test).float().to(device)
-    X_train_chk_t = torch.from_numpy(X_train_chk).float().to(device) # For checking
+    X_chk_t = torch.from_numpy(X_chk).float().to(device)
     
     # 6. Model Setup
     model = LSTMModel(X_train.shape[2], HIDDEN_SIZE, NUM_LAYERS).to(device)
@@ -136,15 +179,18 @@ def train():
             current_lr = optimizer.param_groups[0]['lr']
             print(f"   Epoch [{epoch+1}/{EPOCHS}], Loss: {loss.item():.6f}, LR: {current_lr:.6f}")
 
-    # 7. Evaluation & Reporting
+    # 7. Evaluation
     model.eval()
     with torch.no_grad():
-        # --- A. Calculate Metrics for Test Set ---
+        # --- A. Predict Test ---
         pred_diff_scaled = model(X_test_t).cpu().numpy()
         pred_diff = scaler_y.inverse_transform(pred_diff_scaled)
         
         # Reconstruct Price (Test)
-        test_indices = df[test_mask].index[SEQUENCE_LENGTH:]
+        # เนื่องจากเราเตรียม Sequence แบบรวม Lookback มาแล้ว
+        # ดังนั้นผลทำนาย (pred_diff) จะตรงกับวันที่ใน test_mask พอดี
+        test_indices = df[test_mask].index[:len(pred_diff)]
+        
         base_price = df.loc[test_indices, 'lag_1'].values.reshape(-1, 1)
         actual_price = df.loc[test_indices, 'thb_usd'].values.reshape(-1, 1)
         
@@ -153,43 +199,38 @@ def train():
         test_mae = mean_absolute_error(actual_price, pred_price)
         test_mape = mean_absolute_percentage_error(actual_price, pred_price)
         
-        # Direction Accuracy (Test)
+        # Direction Accuracy
         actual_diff = df.loc[test_indices, 'target_diff'].values.reshape(-1, 1)
         
-        # Significant Move Accuracy (>0.005)
+        # Significant Move (> 0.005)
         threshold = 0.005
-        meaningful_idx = (np.abs(actual_diff) > threshold) & (np.abs(pred_diff) > threshold)
-        if np.sum(meaningful_idx) > 0:
-            sig_acc = (np.sign(pred_diff[meaningful_idx]) == np.sign(actual_diff[meaningful_idx])).mean()
-        else:
-            sig_acc = 0.0
+        sig_idx = (np.abs(actual_diff) > threshold) & (np.abs(pred_diff) > threshold)
+        if np.sum(sig_idx) > 0:
+            sig_acc = (np.sign(pred_diff[sig_idx]) == np.sign(actual_diff[sig_idx])).mean()
+        else: sig_acc = 0.0
             
         raw_acc = (np.sign(pred_diff) == np.sign(actual_diff)).mean()
 
-        # --- B. Calculate Metrics for Train Set (For Overfitting Check) ---
-        train_pred_scaled = model(X_train_chk_t).cpu().numpy()
-        train_pred_diff = scaler_y.inverse_transform(train_pred_scaled)
+        # --- B. Predict Train (Check Overfit) ---
+        chk_pred_scaled = model(X_chk_t).cpu().numpy()
+        chk_pred_diff = scaler_y.inverse_transform(chk_pred_scaled)
         
         # Reconstruct Train Price
-        train_indices = df[train_mask].index[SEQUENCE_LENGTH:]
-        train_base_price = df.loc[train_indices, 'lag_1'].values.reshape(-1, 1)
-        train_actual_price = df.loc[train_indices, 'thb_usd'].values.reshape(-1, 1)
-        train_pred_price = train_base_price + train_pred_diff
+        chk_indices = df[train_only_mask].index[SEQUENCE_LENGTH:]
+        chk_base_price = df.loc[chk_indices, 'lag_1'].values.reshape(-1, 1)
+        chk_actual_price = df.loc[chk_indices, 'thb_usd'].values.reshape(-1, 1)
+        chk_pred_price = chk_base_price + chk_pred_diff
         
-        train_mape = mean_absolute_percentage_error(train_actual_price, train_pred_price)
+        train_mape = mean_absolute_percentage_error(chk_actual_price, chk_pred_price)
 
-        # --- Print Report ---
         print("-" * 50)
         print(f"🏆 Overfitting Check Results:")
         print(f"   Train MAPE: {train_mape * 100:.4f}%")
-        print(f"   Val   MAPE: N/A (Merged with Train)") # เราใช้ Train+Val เทรนเลยไม่ได้แยก
         print(f"   Test  MAPE: {test_mape * 100:.4f}%")
-        
-        gap = test_mape - train_mape
-        print(f"   Gap       : {gap * 100:.4f}%")
+        print(f"   Gap       : {(test_mape - train_mape) * 100:.4f}%")
         
         print("-" * 50)
-        print(f"🎯 LSTM Final Performance (Gold Layer):")
+        print(f"🎯 LSTM Final Performance :")
         print(f"   Raw Accuracy: {raw_acc * 100:.2f}%")
         print(f"   Significant Acc: {sig_acc * 100:.2f}%")
         print(f"   Error (MAE): {test_mae:.4f} THB")
@@ -198,8 +239,8 @@ def train():
         try:
             plt.figure(figsize=(15, 7))
             plt.plot(test_indices, actual_price, label='Actual', color='black', alpha=0.6)
-            plt.plot(test_indices, pred_price, label='LSTM Predicted', color='orange', alpha=0.8)
-            plt.title(f"LSTM Prediction (Test MAPE: {test_mape*100:.2f}%)")
+            plt.plot(test_indices, pred_price, label='LSTM Predicted', color='orange', alpha=0.8, linestyle='--')
+            plt.title(f"LSTM Final Prediction (MAPE: {test_mape*100:.2f}%)")
             plt.legend()
             plt.grid(True, alpha=0.3)
             plt.show()
