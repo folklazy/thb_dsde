@@ -4,14 +4,14 @@ import matplotlib.pyplot as plt
 import warnings
 from xgboost import XGBRegressor, plot_importance
 from sklearn.metrics import mean_absolute_error, mean_absolute_percentage_error
+from sklearn.model_selection import TimeSeriesSplit  # <--- เพิ่มตัวนี้
 from src.de.utils.gcp_connector import PROJECT_ID, DATASET_ID
 
 warnings.filterwarnings('ignore')
 
 # --- Config ---
 SEED = 42
-VAL_START_DATE = "2023-01-01"
-TEST_START_DATE = "2024-01-01"
+N_SPLITS = 5  # แบ่งทดสอบ 5 รอบ (Walk-Forward)
 
 BEST_PARAMS = {
     'n_estimators': 3000, 
@@ -56,7 +56,7 @@ def calculate_metrics(model, X, y_true_price, y_lag1):
         
     return mape, mae, acc, pred_price
 
-def train_xgboost():
+def train_xgboost_walk_forward():
     df = load_data()
     if df is None: return
 
@@ -76,51 +76,138 @@ def train_xgboost():
     X = df[features]
     y = df['target_diff']
     
-    # Split
-    mask_train = X.index < VAL_START_DATE
-    mask_val = (X.index >= VAL_START_DATE) & (X.index < TEST_START_DATE)
-    mask_test = X.index >= TEST_START_DATE
+    # --- 🔄 Walk-Forward Validation Logic ---
+    print(f"🚀 Starting Walk-Forward Validation ({N_SPLITS} splits)...")
     
-    X_train, y_train = X.loc[mask_train], y.loc[mask_train]
-    X_val, y_val = X.loc[mask_val], y.loc[mask_val]
-    X_test, y_test = X.loc[mask_test], y.loc[mask_test]
+    tscv = TimeSeriesSplit(n_splits=N_SPLITS)
     
-    print(f"🚀 Training XGBoost...")
-    model = XGBRegressor(**BEST_PARAMS)
-    model.fit(X_train, y_train, eval_set=[(X_train, y_train), (X_val, y_val)], verbose=False)
+    metrics_history = []
+    fold = 1
     
-    # Evaluate
-    train_mape, train_mae, train_acc, _ = calculate_metrics(model, X_train, X_train['lag_1']+y_train, X_train['lag_1'])
-    val_mape, val_mae, val_acc, _ = calculate_metrics(model, X_val, X_val['lag_1']+y_val, X_val['lag_1'])
-    test_mape, test_mae, test_acc, test_pred = calculate_metrics(model, X_test, X_test['lag_1']+y_test, X_test['lag_1'])
-    
-    # --- Report Table ---
+    # สร้าง list ไว้เก็บผลการทำนายทั้งหมดเพื่อมาพล็อตกราฟต่อกัน
+    all_y_true = []
+    all_y_pred = []
+    all_dates = []
+
+    best_iterations = [] # เก็บจำนวนรอบที่ดีที่สุดของแต่ละ Fold
+
+    for train_index, test_index in tscv.split(X):
+        # Split Data
+        X_train_full, X_test = X.iloc[train_index], X.iloc[test_index]
+        y_train_full, y_test = y.iloc[train_index], y.iloc[test_index]
+        
+        # --- FIX LEAKAGE: Split Train into Train & Validation ---
+        # ใช้ 10-20% ท้ายของ Train Set เป็น Validation Set สำหรับ Early Stopping
+        val_size = int(len(X_train_full) * 0.15) 
+        if val_size < 1: val_size = 1
+        
+        X_train = X_train_full.iloc[:-val_size]
+        y_train = y_train_full.iloc[:-val_size]
+        
+        X_val = X_train_full.iloc[-val_size:]
+        y_val = y_train_full.iloc[-val_size:]
+
+        # Train Model (สร้างใหม่ทุกรอบเพื่อไม่ให้จำค่าเดิม)
+        # ปรับ device อัตโนมัติ
+        run_device = "cuda" if BEST_PARAMS.get('device') == 'cuda' and try_check_gpu() else "cpu"
+        current_params = BEST_PARAMS.copy()
+        current_params['device'] = run_device
+
+        model = XGBRegressor(**current_params)
+        
+        # ใช้ X_val ที่แบ่งออกมาจาก Train เป็นตัววัด Early Stopping (ไม่เห็น X_test)
+        eval_set = [(X_train, y_train), (X_val, y_val)]
+        model.fit(X_train, y_train, eval_set=eval_set, verbose=False)
+        
+        if model.best_iteration is not None:
+            best_iterations.append(model.best_iteration)
+        
+        # Evaluate
+        # Note: เราใช้ X_test (ที่เป็นอนาคตของรอบนั้นๆ) มาวัดผล
+        mape, mae, acc, pred_price = calculate_metrics(
+            model, X_test, 
+            X_test['lag_1'] + y_test, 
+            X_test['lag_1']
+        )
+        
+        print(f"   🔹 Fold {fold}/{N_SPLITS} | Train: {len(X_train)} | Val: {len(X_val)} | Test: {len(X_test)} | MAE: {mae:.4f} | Acc: {acc*100:.1f}%")
+        
+        metrics_history.append({'fold': fold, 'mae': mae, 'mape': mape, 'acc': acc})
+        
+        # เก็บผลลัพธ์ไว้พล็อตกราฟรวม
+        all_y_true.extend((X_test['lag_1'] + y_test).values)
+        all_y_pred.extend(pred_price)
+        all_dates.extend(X_test.index)
+        
+        fold += 1
+
+    # --- 📊 Summary Report ---
+    avg_mae = np.mean([m['mae'] for m in metrics_history])
+    avg_mape = np.mean([m['mape'] for m in metrics_history])
+    avg_acc = np.mean([m['acc'] for m in metrics_history])
+
     print("\n" + "="*55)
-    print("📊 XGBOOST PERFORMANCE SUMMARY")
+    print("📊 WALK-FORWARD VALIDATION SUMMARY")
     print("="*55)
-    print(f"{'Set':<10} | {'MAE (THB)':<10} | {'MAPE (%)':<10} | {'Accuracy (%)':<10}")
+    print(f"Avg MAE  : {avg_mae:.4f} THB")
+    print(f"Avg MAPE : {avg_mape*100:.4f} %")
+    print(f"Avg Acc  : {avg_acc*100:.2f} %")
     print("-" * 55)
-    print(f"{'Train':<10} | {train_mae:<10.4f} | {train_mape*100:<10.4f} | {train_acc*100:.2f}")
-    print(f"{'Val':<10}   | {val_mae:<10.4f} | {val_mape*100:<10.4f} | {val_acc*100:.2f}")
-    print(f"{'Test':<10}  | {test_mae:<10.4f} | {test_mape*100:<10.4f} | {test_acc*100:.2f}")
-    print("-" * 55)
+
+    # --- Plot 1: Walk-Forward Predictions ---
+    # กราฟนี้จะแสดงผลการทำนาย "เสมือนจริง" ว่าถ้าโมเดลรันต่อเนื่องมาเรื่อยๆ จะแม่นแค่ไหน
     
-    # --- Plot 1: Feature Importance ---
+    plt.figure(figsize=(15, 6))
+    plt.plot(all_dates, all_y_true, label='Actual Price', color='black', alpha=0.6)
+    plt.plot(all_dates, all_y_pred, label='Walk-Forward Prediction', color='blue', alpha=0.8, linestyle='--')
+    plt.title(f"Walk-Forward Validation Result (Aggregated) | Avg MAE: {avg_mae:.4f}")
+    plt.legend()
+    plt.grid(True, alpha=0.3)
+    plt.show()
+    
+    # --- 🏆 Final Production Model ---
+    print("\n📦 Training Final Model on ALL DATA for Production...")
+    
+    # หาค่าเฉลี่ย Best Iteration จากที่ทำ Cross-Validation มา
+    if best_iterations:
+        avg_best_iter = int(np.mean(best_iterations))
+        print(f"ℹ️  Optimal n_estimators from CV: {avg_best_iter} (Avg of {best_iterations})")
+    else:
+        avg_best_iter = BEST_PARAMS['n_estimators']
+        print(f"⚠️  No best_iteration found. Using default: {avg_best_iter}")
+
+    # สำหรับ Final Model เราไม่มี Validation Set ในอนาคต ดังนั้นต้องปิด Early Stopping
+    # หรือใช้ค่าเฉลี่ย best_iteration จาก CV ก็ได้ แต่ง่ายสุดคือ Train เต็มโดยไม่ใช้ Early Stopping
+    final_params = BEST_PARAMS.copy()
+    if 'early_stopping_rounds' in final_params:
+        del final_params['early_stopping_rounds'] # ลบออกเพราะไม่มี eval_set
+    
+    # Update n_estimators to avoid overfitting
+    final_params['n_estimators'] = avg_best_iter
+    
+    run_device = "cuda" if BEST_PARAMS.get('device') == 'cuda' and try_check_gpu() else "cpu"
+    final_params['device'] = run_device
+
+    final_model = XGBRegressor(**final_params)
+    final_model.fit(X, y, verbose=False)
+    
+    # Save Feature Importance from Final Model
     plt.figure(figsize=(10, 8))
-    # 'gain' คือค่าที่บอกว่า feature นี้ช่วยลด Error ได้มากแค่ไหน (คุณภาพ)
-    # 'weight' คือจำนวนครั้งที่ถูกใช้ (ปริมาณ) -> แนะนำใช้ 'gain' หรือ 'total_gain'
-    plot_importance(model, max_num_features=15, height=0.5, importance_type='gain', title="XGBoost Feature Importance (Gain)", show_values=False)
+    plot_importance(final_model, max_num_features=15, height=0.5, importance_type='gain', title="Final Model Feature Importance (Gain)", show_values=False)
     plt.tight_layout()
     plt.show()
+    
+    # Return model object (เผื่อเอาไป save เป็นไฟล์)
+    return final_model
 
-    # --- Plot 2: Prediction ---
-    y_true_test = X_test['lag_1'] + y_test
-    plt.figure(figsize=(15, 6))
-    plt.plot(y_true_test.index, y_true_test, label='Actual', color='black', alpha=0.6)
-    plt.plot(y_true_test.index, test_pred, label='XGBoost', color='blue', alpha=0.8, linestyle='--')
-    plt.title(f"XGBoost Test Result | MAE: {test_mae:.4f} THB")
-    plt.legend()
-    plt.show()
+def try_check_gpu():
+    try:
+        import torch
+        return torch.cuda.is_available()
+    except ImportError:
+        return False
 
 if __name__ == "__main__":
-    train_xgboost()
+    model = train_xgboost_walk_forward()
+    # model.save_model("xgboost_fx_model.json") # เปิดบรรทัดนี้ถ้าต้องการบันทึกไฟล์โมเดลไปใช้ต่อ
+    print(f"\n✅ Training Completed! (Model not saved)")
