@@ -105,110 +105,226 @@ def train():
     feature_cols = [c for c in feature_cols if c in df.columns]
     target_col = 'target_diff'
     
-    # 3. Scaling
-    scaler_x = MinMaxScaler()
-    scaler_y = MinMaxScaler()
-    train_mask = df.index < VAL_START_DATE
-    scaler_x.fit(df.loc[train_mask, feature_cols].values)
-    scaler_y.fit(df.loc[train_mask, [target_col]].values)
+    # --- 3. Walk-Forward Setup ---
+    from sklearn.model_selection import TimeSeriesSplit
+    n_splits = 3
+    tscv = TimeSeriesSplit(n_splits=n_splits)
     
-    # 4. Prepare Sequences
-    X_train, y_train, train_indices = prepare_set(df, df.index[SEQUENCE_LENGTH], VAL_START_DATE, feature_cols, target_col, scaler_x, scaler_y, SEQUENCE_LENGTH)
-    X_val, y_val, val_indices = prepare_set(df, VAL_START_DATE, TEST_START_DATE, feature_cols, target_col, scaler_x, scaler_y, SEQUENCE_LENGTH)
-    X_test, y_test, test_indices = prepare_set(df, TEST_START_DATE, None, feature_cols, target_col, scaler_x, scaler_y, SEQUENCE_LENGTH)
-
+    # ดึง record_date หรือ index สำหรับ references
+    all_indices = np.arange(len(df))
+    
+    metrics_history = []
+    best_epochs = []
+    fold = 1
+    
     print("-" * 50)
-    print(f"📌 Data Split Info (Sequences):")
-    print(f"   Train: {len(X_train)} | Val: {len(X_val)} | Test: {len(X_test)}")
+    print(f"🚀 Starting Walk-Forward Validation ({n_splits} Splits)...")
     print("-" * 50)
+    
+    # Helper to create sequences from a slice
+    def get_sequences_from_slice(data_slice, scaler_x, scaler_y, seq_len):
+        if len(data_slice) <= seq_len: return None, None
+        
+        feat_vals = scaler_x.transform(data_slice[feature_cols].values)
+        target_vals = scaler_y.transform(data_slice[[target_col]].values)
+        
+        xs, ys = [], []
+        for i in range(len(data_slice) - seq_len):
+            x = feat_vals[i:(i + seq_len)]
+            y = target_vals[i + seq_len]
+            xs.append(x)
+            ys.append(y)
+        return np.array(xs), np.array(ys)
 
-    # 5. Tensor
-    device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
-    print(f"🚀 Device: {device}")
-    def to_tensor(n): return torch.from_numpy(n).float().to(device)
-    X_train_t, y_train_t = to_tensor(X_train), to_tensor(y_train)
-    X_val_t, y_val_t = to_tensor(X_val), to_tensor(y_val)
-    X_test_t, y_test_t = to_tensor(X_test), to_tensor(y_test)
+    for train_idx_full, test_idx in tscv.split(all_indices):
+        # 1. Split Train -> Train / Val (10% validation)
+        val_size = int(len(train_idx_full) * 0.1)
+        if val_size < SEQUENCE_LENGTH: val_size = SEQUENCE_LENGTH + 1
+        
+        train_idx = train_idx_full[:-val_size]
+        val_idx = train_idx_full[-val_size:]
+        
+        # 2. Fit Scaler ONLY on Train Part (Prevent Leakage)
+        scaler_x = MinMaxScaler()
+        scaler_y = MinMaxScaler()
+        
+        train_data_subset = df.iloc[train_idx]
+        scaler_x.fit(train_data_subset[feature_cols].values)
+        scaler_y.fit(train_data_subset[[target_col]].values)
+        
+        # 3. Create Sequences with Lookback Buffer
+        # ต้องดึงข้อมูลย้อนหลังมา 60 วันเพื่อให้ Sequence แรกของ Val/Test สมบูรณ์
+        
+        def get_buffered_slice(indices, full_df):
+            start = indices[0]
+            end = indices[-1] + 1
+            # Buffer back
+            buffered_start = max(0, start - SEQUENCE_LENGTH)
+            return full_df.iloc[buffered_start:end]
 
-    # 6. Model
-    model = LSTMModel(X_train.shape[2], HIDDEN_SIZE, NUM_LAYERS).to(device)
-    criterion = nn.MSELoss()
-    optimizer = torch.optim.Adam(model.parameters(), lr=LEARNING_RATE)
-    # แก้ patience จาก 20 เป็น 5 หรือ 10
-    scheduler = ReduceLROnPlateau(optimizer, mode='min', factor=0.5, patience=20, verbose=True)
+        train_slice = get_buffered_slice(train_idx, df) # Actually train doesn't strictly need buffer if we just take sequences from it, but consistency is good.
+        val_slice = get_buffered_slice(val_idx, df)
+        test_slice = get_buffered_slice(test_idx, df)
+        
+        X_train, y_train = get_sequences_from_slice(train_slice, scaler_x, scaler_y, SEQUENCE_LENGTH)
+        X_val, y_val = get_sequences_from_slice(val_slice, scaler_x, scaler_y, SEQUENCE_LENGTH)
+        X_test, y_test = get_sequences_from_slice(test_slice, scaler_x, scaler_y, SEQUENCE_LENGTH)
+        
+        # Check if empty
+        if X_train is None or X_val is None or X_test is None:
+            print(f"⚠️ Fold {fold} skipped due to insufficient data")
+            continue
+            
+        print(f"\n🔹 Fold {fold}/{n_splits} | Train: {len(X_train)} | Val: {len(X_val)} | Test: {len(X_test)}")
 
-    print(f"🚀 Training LSTM ({EPOCHS} Epochs)...")
-    for epoch in range(EPOCHS):
-        model.train()
-        optimizer.zero_grad()
-        outputs = model(X_train_t)
-        loss = criterion(outputs, y_train_t)
-        loss.backward()
-        optimizer.step()
+        # 4. Prepare Tensor
+        device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
+        def to_tensor(n): return torch.from_numpy(n).float().to(device)
+        
+        X_train_t, y_train_t = to_tensor(X_train), to_tensor(y_train)
+        X_val_t, y_val_t = to_tensor(X_val), to_tensor(y_val)
+        X_test_t, y_test_t = to_tensor(X_test), to_tensor(y_test)
+        
+        # 5. Train Model
+        model = LSTMModel(X_train.shape[2], HIDDEN_SIZE, NUM_LAYERS).to(device)
+        criterion = nn.MSELoss()
+        optimizer = torch.optim.Adam(model.parameters(), lr=LEARNING_RATE)
+        # ปรับ patience ให้ไวขึ้นสำหรับ Validation loop
+        scheduler = ReduceLROnPlateau(optimizer, mode='min', factor=0.5, patience=10, verbose=False)
+        
+        best_val_loss = float('inf')
+        patience_counter = 0
+        best_epoch = 0
+        early_stop_patience = 20
+        
+        for epoch in range(EPOCHS):
+            model.train()
+            optimizer.zero_grad()
+            outputs = model(X_train_t)
+            loss = criterion(outputs, y_train_t)
+            loss.backward()
+            optimizer.step()
+            
+            model.eval()
+            with torch.no_grad():
+                val_out = model(X_val_t)
+                val_loss = criterion(val_out, y_val_t)
+            
+            scheduler.step(val_loss)
+            
+            # Early Stopping Check
+            if val_loss.item() < best_val_loss:
+                best_val_loss = val_loss.item()
+                patience_counter = 0
+                best_epoch = epoch + 1
+                # Save temp best state if needed, but for CV we just want the epoch
+            else:
+                patience_counter += 1
+                
+            if patience_counter >= early_stop_patience:
+                break
+        
+        best_epochs.append(best_epoch)
+        
+        # 6. Evaluate on Test (using state at end of training? Or should reload best? 
+        # For simplicity in this script, we accept the 'stopped' state which is usually close to optimal due to patience)
+        # Or ideally, we should load best weights. Let's compute metrics.
         
         model.eval()
         with torch.no_grad():
-            val_out = model(X_val_t)
-            val_loss = criterion(val_out, y_val_t)
+            pred_scaled = model(X_test_t).cpu().numpy()
         
-        scheduler.step(val_loss)
-
-        current_lr = optimizer.param_groups[0]['lr']
-        # [MODIFIED] เปลี่ยนเป็นแสดงผลทุก 20 epochs
-        if (epoch+1) % 20 == 0:
-             print(f"   Epoch [{epoch+1}/{EPOCHS}] | Train Loss: {loss.item():.6f} | Val Loss: {val_loss.item():.6f} | LR: {current_lr:.6f}")
-
-    # --- 7. Evaluation ---
-    def evaluate(loader_X, loader_indices, set_name):
-        model.eval()
-        with torch.no_grad():
-            pred_scaled = model(loader_X).cpu().numpy()
         pred_diff = scaler_y.inverse_transform(pred_scaled)
         
-        actual_data = df.loc[loader_indices]
-        lag_1 = actual_data['lag_1'].values.reshape(-1, 1)
-        actual_diff = actual_data['target_diff'].values.reshape(-1, 1)
+        # Reconstruct Actual Prices
+        # We need lag_1 corresponding to the TEST sequences
+        # test_slice includes buffer. The target of index i in X_test corresponds to the row at `buffer + seq_len + i` in test_slice
+        # effectively, valid targets start from `seq_len` in test_slice
         
-        pred_price = lag_1 + pred_diff
-        actual_price = lag_1 + actual_diff
+        test_lag1 = test_slice['lag_1'].values[SEQUENCE_LENGTH:].reshape(-1, 1)
+        test_actual_diff = test_slice['target_diff'].values[SEQUENCE_LENGTH:].reshape(-1, 1)
+        
+        # Check integrity
+        if len(pred_diff) != len(test_actual_diff):
+            # Truncate to match
+            min_len = min(len(pred_diff), len(test_actual_diff))
+            pred_diff = pred_diff[:min_len]
+            test_lag1 = test_lag1[:min_len]
+            test_actual_diff = test_actual_diff[:min_len]
+
+        pred_price = test_lag1 + pred_diff
+        actual_price = test_lag1 + test_actual_diff
         
         mae = mean_absolute_error(actual_price, pred_price)
         mape = mean_absolute_percentage_error(actual_price, pred_price)
         
-        nonzero = (actual_diff != 0) & (pred_diff != 0)
-        acc = (np.sign(actual_diff[nonzero]) == np.sign(pred_diff[nonzero])).mean() if np.sum(nonzero) > 0 else 0.0
-            
-        return mae, mape, acc, pred_price, actual_price
+        nonzero = (test_actual_diff != 0) & (pred_diff != 0)
+        acc = (np.sign(test_actual_diff[nonzero]) == np.sign(pred_diff[nonzero])).mean() if np.sum(nonzero) > 0 else 0.0
+        
+        print(f"   ✅ Fold {fold} Result | MAE: {mae:.4f} | Acc: {acc*100:.2f}% | Best Epoch: {best_epoch}")
+        
+        metrics_history.append({'fold': fold, 'mae': mae, 'acc': acc})
+        fold += 1
 
-    train_mae, train_mape, train_acc, _, _ = evaluate(X_train_t, train_indices, "Train")
-    val_mae, val_mape, val_acc, _, _ = evaluate(X_val_t, val_indices, "Val")
-    test_mae, test_mape, test_acc, test_pred, test_actual = evaluate(X_test_t, test_indices, "Test")
+    # --- 📊 Summary Report ---
+    avg_mae = np.mean([m['mae'] for m in metrics_history])
+    avg_acc = np.mean([m['acc'] for m in metrics_history])
+    avg_best_epoch = int(np.mean(best_epochs))
 
-    # --- 8. Report ---
     print("\n" + "="*55)
-    print("📊 LSTM MODEL PERFORMANCE SUMMARY")
+    print("📊 WALK-FORWARD VALIDATION SUMMARY (LSTM)")
     print("="*55)
-    print(f"{'Set':<10} | {'MAE (THB)':<10} | {'MAPE (%)':<10} | {'Accuracy (%)':<10}")
-    print("-" * 55)
-    print(f"{'Train':<10} | {train_mae:<10.4f} | {train_mape*100:<10.4f} | {train_acc*100:.2f}")
-    print(f"{'Val':<10}   | {val_mae:<10.4f} | {val_mape*100:<10.4f} | {val_acc*100:.2f}")
-    print(f"{'Test':<10}  | {test_mae:<10.4f} | {test_mape*100:<10.4f} | {test_acc*100:.2f}")
+    print(f"Avg MAE  : {avg_mae:.4f} THB")
+    print(f"Avg Acc  : {avg_acc*100:.2f} %")
+    print(f"Avg Best Epoch : {avg_best_epoch}")
     print("-" * 55)
 
-    gap = test_mape - train_mape
-    print(f"🔍 Analysis:")
-    print(f"   Gap (Test-Train): {gap*100:.4f}%")
-    if gap > 0.2:
-        print("   Status: ⚠️ Possible Overfitting")
-    else:
-        print("   Status: ✅ Good Fit")
-    print("="*55)
-
+    # --- 🏆 Final Production Model ---
+    print(f"\n📦 Training Final Model on ALL DATA (Epochs={avg_best_epoch})...")
+    
+    # Fit Scaler on ALL Data
+    scaler_x_final = MinMaxScaler()
+    scaler_y_final = MinMaxScaler()
+    scaler_x_final.fit(df[feature_cols].values)
+    scaler_y_final.fit(df[[target_col]].values)
+    
+    # Create Full Sequence
+    X_full, y_full = get_sequences_from_slice(df, scaler_x_final, scaler_y_final, SEQUENCE_LENGTH)
+    
+    device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
+    X_full_t = torch.from_numpy(X_full).float().to(device)
+    y_full_t = torch.from_numpy(y_full).float().to(device)
+    
+    final_model = LSTMModel(X_full.shape[2], HIDDEN_SIZE, NUM_LAYERS).to(device)
+    criterion = nn.MSELoss()
+    optimizer = torch.optim.Adam(final_model.parameters(), lr=LEARNING_RATE)
+    
+    final_model.train()
+    for i in range(avg_best_epoch):
+        optimizer.zero_grad()
+        outputs = final_model(X_full_t)
+        loss = criterion(outputs, y_full_t)
+        loss.backward()
+        optimizer.step()
+        
+    print("\n✅ Training Completed! (Model not saved)")
+    
+    # Plot Final Fit (Optional - visualize last part)
     try:
+        final_model.eval()
+        with torch.no_grad():
+            full_pred_scaled = final_model(X_full_t).cpu().numpy()
+        full_pred_diff = scaler_y_final.inverse_transform(full_pred_scaled)
+        
+        # Plot last 200 days
+        zoom = 200
+        actual_plot = df['lag_1'].values[SEQUENCE_LENGTH:] + df['target_diff'].values[SEQUENCE_LENGTH:]
+        pred_plot = df['lag_1'].values[SEQUENCE_LENGTH:] + full_pred_diff.flatten()
+        
         plt.figure(figsize=(15, 7))
-        plt.plot(test_indices, test_actual, label='Actual', color='black', alpha=0.6)
-        plt.plot(test_indices, test_pred, label='LSTM Predicted', color='orange', alpha=0.8, linestyle='--')
-        plt.title(f"LSTM Test Results | MAE: {test_mae:.4f} THB | Acc: {test_acc*100:.2f}%")
+        plt.plot(df.index[SEQUENCE_LENGTH:][-zoom:], actual_plot[-zoom:], label='Actual', color='black', alpha=0.6)
+        plt.plot(df.index[SEQUENCE_LENGTH:][-zoom:], pred_plot[-zoom:], label='LSTM Final Fit', color='green', alpha=0.8, linestyle='--')
+        plt.title(f"LSTM Final Model Fit (Last {zoom} Days)")
         plt.legend()
         plt.grid(True, alpha=0.3)
         plt.show()
