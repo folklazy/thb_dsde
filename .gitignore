@@ -2,4 +2,4 @@ venv/
 checkpoints/
 lightning_logs/
 .env
-gcp_key.json/
+gcp_key.json
