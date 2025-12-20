@@ -1,25 +1,31 @@
 import pandas as pd
-from src.de.utils.db_connector import get_engine
+from src.de.utils.gcp_connector import PROJECT_ID, DATASET_ID
 
-def clean_and_load_cleaning_data():
-    engine = get_engine()
-    if not engine: return
-
-    print("⏳ [Cleaning_data] Processing & Cleaning Data...")
-
-    # 1. โหลดข้อมูลดิบจาก Bronze
-    df_raw = pd.read_sql("SELECT * FROM raw_data ORDER BY record_date", engine)
-    df_raw['record_date'] = pd.to_datetime(df_raw['record_date'])
-    df_raw = df_raw.set_index('record_date')
-
-    # 2. Cleaning: Forward Fill (เติมข้อมูลวันหยุดด้วยราคาล่าสุด)
-    # นี่คือหัวใจสำคัญของการทำ Silver Layer สำหรับ Time Series
-    df_clean = df_raw.fillna(method='ffill')
+def run_cleaning():
+    print("⏳ [Silver] Cleaning Data in BigQuery...")
     
-    # ลบแถวแรกๆ ที่ยังเป็น NaN (ก่อนวันแรกที่มีข้อมูล)
-    df_clean = df_clean.dropna()
+    # 1. Load Raw Data from BigQuery
+    # อ่านจากตาราง Bronze ที่เราเพิ่งเอาขึ้นไป
+    bronze_table = f"{PROJECT_ID}.{DATASET_ID}.fx_bronze_raw_load"
+    query = f"SELECT * FROM `{bronze_table}` ORDER BY record_date"
+    
+    try:
+        df = pd.read_gbq(query, project_id=PROJECT_ID)
+    except Exception as e:
+        print(f"❌ Error reading from BigQuery: {e}")
+        return
 
-    # 3. Rename Columns ให้สวยงาม (ตัด _raw, _close ออก)
+    # 2. Data Cleaning & Transformation
+    df['record_date'] = pd.to_datetime(df['record_date'])
+    df = df.set_index('record_date')
+    
+    # Forward Fill (ถมค่าวันหยุดด้วยราคาล่าสุด)
+    df_clean = df.fillna(method='ffill')
+    
+    # ลบแถวแรกๆ ที่ยังว่างอยู่
+    df_clean = df_clean.dropna()
+    
+    # Rename Columns (ตัด suffix _raw, _close ออก ให้เป็นชื่อมาตรฐาน)
     rename_map = {
         'thb_usd_close': 'thb_usd',
         'gold_close': 'gold',
@@ -29,12 +35,21 @@ def clean_and_load_cleaning_data():
         'sp500_raw': 'sp500',
         'set_index_raw': 'set_index'
     }
-    df_clean = df_clean.rename(columns=rename_map)
+    # เช็คก่อนเปลี่ยนชื่อ (เผื่อชื่อไม่ตรง)
+    cols_to_rename = {k: v for k, v in rename_map.items() if k in df_clean.columns}
+    df_clean = df_clean.rename(columns=cols_to_rename)
 
-    # 4. Save to Cleaning Data Table
+    # 3. Load to Silver Layer (Table: fx_silver_clean_base)
+    silver_table = f"{DATASET_ID}.fx_silver_clean_base"
     df_clean = df_clean.reset_index()
-    df_clean.to_sql('cleaning_data', engine, if_exists='replace', index=False)
-    print(f"✅ Clean Data Saved! ({len(df_clean)} rows)")
+    
+    print(f"   -> Uploading {len(df_clean)} rows to {silver_table}...")
+    df_clean.to_gbq(
+        destination_table=silver_table, 
+        project_id=PROJECT_ID, 
+        if_exists='replace' # ทับของเดิม (เพื่อให้ข้อมูล Clean ทั้งชุดเสมอ)
+    )
+    print(f"✅ Clean Data Saved to BigQuery!")
 
 if __name__ == "__main__":
-    clean_and_load_cleaning_data()
+    run_cleaning()

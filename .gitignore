@@ -2,5 +2,4 @@ venv/
 checkpoints/
 lightning_logs/
 .env
-test/
-savefile/
+serene-bongo-479402-h4-8a38b72deeb2.json/

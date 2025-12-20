@@ -1,0 +1,20 @@
+[2025-11-27T11:38:00.433+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2025-11-27T11:38:00.464+0000] {taskinstance.py:2073} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: fx_data_pipeline_only.ingest_raw_data scheduled__2025-11-27T11:36:00+00:00 [queued]>
+[2025-11-27T11:38:00.472+0000] {taskinstance.py:2073} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: fx_data_pipeline_only.ingest_raw_data scheduled__2025-11-27T11:36:00+00:00 [queued]>
+[2025-11-27T11:38:00.473+0000] {taskinstance.py:2303} INFO - Starting attempt 1 of 2
+[2025-11-27T11:38:00.487+0000] {taskinstance.py:2327} INFO - Executing <Task(PythonOperator): ingest_raw_data> on 2025-11-27 11:36:00+00:00
+[2025-11-27T11:38:00.508+0000] {standard_task_runner.py:63} INFO - Started process 584 to run task
+[2025-11-27T11:38:00.511+0000] {standard_task_runner.py:90} INFO - Running: ['***', 'tasks', 'run', 'fx_data_pipeline_only', 'ingest_raw_data', 'scheduled__2025-11-27T11:36:00+00:00', '--job-id', '14', '--raw', '--subdir', 'DAGS_FOLDER/pipeline_dag.py', '--cfg-path', '/tmp/tmpf8ez0tlr']
+[2025-11-27T11:38:00.515+0000] {standard_task_runner.py:91} INFO - Job 14: Subtask ingest_raw_data
+[2025-11-27T11:38:00.579+0000] {task_command.py:426} INFO - Running <TaskInstance: fx_data_pipeline_only.ingest_raw_data scheduled__2025-11-27T11:36:00+00:00 [running]> on host c0456486159e
+[2025-11-27T11:38:00.661+0000] {taskinstance.py:2644} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='folk' AIRFLOW_CTX_DAG_ID='fx_data_pipeline_only' AIRFLOW_CTX_TASK_ID='ingest_raw_data' AIRFLOW_CTX_EXECUTION_DATE='2025-11-27T11:36:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2025-11-27T11:36:00+00:00'
+[2025-11-27T11:38:00.662+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2025-11-27T11:38:00.676+0000] {logging_mixin.py:188} INFO - 🚀 Starting Raw Data Ingestion (Cloud Incremental)...
+[2025-11-27T11:38:02.840+0000] {logging_mixin.py:188} INFO -    🔄 Found existing data up to 2025-11-27
+[2025-11-27T11:38:02.840+0000] {logging_mixin.py:188} INFO -    ✅ Data is already up to date.
+[2025-11-27T11:38:02.841+0000] {python.py:237} INFO - Done. Returned value was: None
+[2025-11-27T11:38:02.842+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2025-11-27T11:38:02.852+0000] {taskinstance.py:1205} INFO - Marking task as SUCCESS. dag_id=fx_data_pipeline_only, task_id=ingest_raw_data, execution_date=20251127T113600, start_date=20251127T113800, end_date=20251127T113802
+[2025-11-27T11:38:02.894+0000] {local_task_job_runner.py:240} INFO - Task exited with return code 0
+[2025-11-27T11:38:02.915+0000] {taskinstance.py:3482} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2025-11-27T11:38:02.918+0000] {local_task_job_runner.py:222} INFO - ::endgroup::

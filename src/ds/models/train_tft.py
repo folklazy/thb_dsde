@@ -8,8 +8,11 @@ from pytorch_forecasting.data import GroupNormalizer
 from pytorch_forecasting.data.encoders import NaNLabelEncoder
 from sklearn.metrics import mean_absolute_error, mean_absolute_percentage_error
 import matplotlib.pyplot as plt
-from src.de.utils.db_connector import get_engine
+import ta
 import warnings
+
+# [FIXED] ใช้ Connector ของ GCP
+from src.de.utils.gcp_connector import PROJECT_ID, DATASET_ID
 
 warnings.filterwarnings("ignore")
 
@@ -20,37 +23,39 @@ BATCH_SIZE = 128
 EPOCHS = 50
 LEARNING_RATE = 0.001
 
-# --- 1. Load Data (From Gold Layer) ---
-def load_feature_data():
-    engine = get_engine()
-    if not engine: return None
-    print("📥 Loading data from Gold Layer (feature_data)...")
+# --- 1. Load Data from BigQuery ---
+def load_gold_data_from_bq():
+    print("📥 Loading data from BigQuery (Gold Layer)...")
+    table_id = f"{PROJECT_ID}.{DATASET_ID}.fx_gold_model_features"
+    query = f"SELECT * FROM `{table_id}` ORDER BY record_date ASC"
     
-    # ดึงข้อมูลทั้งหมด (Feature คำนวณและ Shift มาแล้ว)
-    query = "SELECT * FROM feature_data ORDER BY record_date ASC"
-    
-    df = pd.read_sql(query, engine)
-    df['record_date'] = pd.to_datetime(df['record_date'])
-    
-    # Clean Duplicates
-    df = df.drop_duplicates(subset=['record_date'], keep='last')
-    
-    return df
+    try:
+        df = pd.read_gbq(query, project_id=PROJECT_ID)
+        df['record_date'] = pd.to_datetime(df['record_date'])
+        
+        # Clean Duplicates (เผื่อไว้)
+        df = df.drop_duplicates(subset=['record_date'], keep='last')
+        
+        # TFT ไม่ต้อง set index เป็น record_date แต่ต้องมี column นี้อยู่
+        return df
+    except Exception as e:
+        print(f"❌ Error loading BigQuery data: {e}")
+        return None
 
 def train():
-    # Load
-    df = load_feature_data()
+    # 1. Load Data
+    df = load_gold_data_from_bq()
     if df is None: return
 
     # --- 2. Prepare Data ---
-    # ไม่ต้องคำนวณ Feature แล้ว แค่เลือกคอลัมน์
+    # เลือก Feature
     feature_cols = [
         'gold', 'oil', 'bond_yield', 'dxy', 'sp500', 'set_index', 
         'rsi', 'macd', 'pct_change',
         'volatility_5', 'volatility_20',
-        'gold_oil_ratio', 'bond_dxy_ratio', 'dist_sma20'
+        'gold_oil_ratio', 'bond_dxy_ratio', 'dist_sma20',
+        'lag_1', 'lag_7'
     ]
-    # กรองเฉพาะที่มีจริง
     feature_cols = [c for c in feature_cols if c in df.columns]
 
     # TFT Setup
@@ -86,7 +91,6 @@ def train():
         max_prediction_length=MAX_PREDICTION_LENGTH,
         allow_missing_timesteps=True,
         
-        # Features ที่ Shift มาแล้ว ถือเป็น Unknown Reals (อดีต)
         time_varying_unknown_reals=["target_diff"] + feature_cols,
         time_varying_known_categoricals=cat_cols,
         
@@ -133,10 +137,9 @@ def train():
     )
 
     # --- 6. Train ---
-    # Check GPU
     accelerator = "gpu" if torch.cuda.is_available() else "cpu"
     print(f"🚀 Training TFT on {accelerator.upper()} ({EPOCHS} Epochs)...")
-
+    
     trainer = pl.Trainer(
         max_epochs=EPOCHS,
         accelerator=accelerator, devices=1,
@@ -156,61 +159,76 @@ def train():
     best_tft = TemporalFusionTransformer.load_from_checkpoint(best_model_path)
     
     def calculate_metrics(dataloader):
+        # Predict (return_x=True เพื่อเอา time_idx)
         raw_preds = best_tft.predict(dataloader, mode="raw", return_x=True)
-        pred_diff = raw_preds.output.prediction[:, 0, 3].cpu().numpy() # Median
+        # ใช้ Quantile 0.5 (Median) เป็นตัวแทนการทำนาย
+        pred_diff = raw_preds.output.prediction[:, 0, 3].cpu().numpy() 
         time_idx = raw_preds.x['decoder_time_idx'][:, 0].cpu().numpy()
         
+        # Merge กับข้อมูลจริง
         res = pd.DataFrame({'time_idx': time_idx, 'pred_diff': pred_diff})
-        final = pd.merge(res, df, on='time_idx', how='left')
+        # ดึง lag_1 และ target_diff กลับมา
+        final = pd.merge(res, df[['time_idx', 'lag_1', 'target_diff', 'record_date']], on='time_idx', how='left')
         
-        # Reconstruct: Price(t) = Price(t-1) + Diff(t)
-        # ใน Gold Layer มี lag_1 อยู่แล้ว
+        # คำนวณ Price กลับมา
         final['pred_price'] = final['lag_1'] + final['pred_diff']
-        
-        # Actual Price: ต้องดึง thb_usd มาเทียบ (หรือคำนวณจาก lag_1 + target_diff)
-        # ใช้ lag_1 + target_diff ดีกว่าเพราะมันอยู่ใน Gold Layer แน่ๆ
         final['actual_price'] = final['lag_1'] + final['target_diff']
         
+        # Drop NaN (เผื่อมีช่วงรอยต่อข้อมูลที่หายไป)
+        final = final.dropna()
+
+        # Metrics
         mape = mean_absolute_percentage_error(final['actual_price'], final['pred_price'])
-        return mape, final
+        mae = mean_absolute_error(final['actual_price'], final['pred_price'])
+        
+        # Accuracy (ทิศทาง)
+        actual_d = final['target_diff']
+        pred_d = final['pred_diff']
+        nonzero = (actual_d != 0) & (pred_d != 0)
+        
+        if nonzero.sum() > 0:
+            acc = (np.sign(actual_d[nonzero]) == np.sign(pred_d[nonzero])).mean()
+        else:
+            acc = 0.0
+            
+        return mape, mae, acc, final
 
-    print("\n🔍 Check Overfitting...")
+    print("\n🔍 Calculating Metrics...")
+    # สร้าง DataLoader สำหรับ Train แบบไม่ shuffle เพื่อวัดผล
     train_eval_dl = training.to_dataloader(train=False, batch_size=BATCH_SIZE*10, num_workers=0)
-    train_mape, _ = calculate_metrics(train_eval_dl)
-    val_mape, _ = calculate_metrics(val_dl)
-    test_mape, test_final = calculate_metrics(test_dl)
+    
+    train_mape, train_mae, train_acc, _ = calculate_metrics(train_eval_dl)
+    val_mape, val_mae, val_acc, _ = calculate_metrics(val_dl)
+    test_mape, test_mae, test_acc, test_final = calculate_metrics(test_dl)
 
-    print("-" * 50)
-    print(f"🏆 Overfitting Check Results:")
-    print(f"   Train MAPE: {train_mape * 100:.4f}%")
-    print(f"   Val   MAPE: {val_mape * 100:.4f}%")
-    print(f"   Test  MAPE: {test_mape * 100:.4f}%")
-    print(f"   Gap       : {(test_mape - train_mape) * 100:.4f}%")
-    
-    # Final Metrics
-    final = test_final
-    threshold = 0.005 
-    meaningful_change = (final['target_diff'].abs() > threshold) & (final['pred_diff'].abs() > threshold)
-    
-    dir_acc = 0.0
-    if meaningful_change.sum() > 0:
-        dir_acc = (np.sign(final.loc[meaningful_change, 'target_diff']) == np.sign(final.loc[meaningful_change, 'pred_diff'])).mean()
-    
-    raw_dir_acc = (np.sign(final['target_diff']) == np.sign(final['pred_diff'])).mean()
-    mae = mean_absolute_error(final['actual_price'], final['pred_price'])
-    
-    print("-" * 50)
-    print(f"🎯 TFT Final Performance :")
-    print(f"   Raw Accuracy: {raw_dir_acc * 100:.2f}%")
-    print(f"   Significant Acc: {dir_acc * 100:.2f}%")
-    print(f"   Error (MAE): {mae:.4f} THB")
-    print("-" * 50)
+    # --- Report Table ---
+    print("\n" + "="*55)
+    print("📊 TFT MODEL PERFORMANCE SUMMARY")
+    print("="*55)
+    print(f"{'Set':<10} | {'MAE (THB)':<10} | {'MAPE (%)':<10} | {'Accuracy (%)':<10}")
+    print("-" * 55)
+    print(f"{'Train':<10} | {train_mae:<10.4f} | {train_mape*100:<10.4f} | {train_acc*100:.2f}")
+    print(f"{'Val':<10}   | {val_mae:<10.4f} | {val_mape*100:<10.4f} | {val_acc*100:.2f}")
+    print(f"{'Test':<10}  | {test_mae:<10.4f} | {test_mape*100:<10.4f} | {test_acc*100:.2f}")
+    print("-" * 55)
+
+    # Overfitting Analysis
+    gap = test_mape - train_mape
+    print(f"🔍 Analysis:")
+    print(f"   Gap (Test-Train): {gap*100:.4f}%")
+    if gap > 0.2:
+        print("   Status: ⚠️ Possible Overfitting")
+    else:
+        print("   Status: ✅ Good Fit")
+    print("="*55)
     
     try:
-        plt.figure(figsize=(18, 8))
-        plt.plot(final['record_date'][-150:], final['actual_price'][-150:], label='Actual', color='black', alpha=0.5)
-        plt.plot(final['record_date'][-150:], final['pred_price'][-150:], label='TFT Predicted', color='red', alpha=0.9, linestyle='--')
-        plt.title(f"TFT Prediction (Gold Layer) | Acc: {raw_dir_acc*100:.2f}%")
+        # Plot
+        zoom = 150
+        plt.figure(figsize=(15, 7))
+        plt.plot(test_final['record_date'][-zoom:], test_final['actual_price'][-zoom:], label='Actual', color='black', alpha=0.5)
+        plt.plot(test_final['record_date'][-zoom:], test_final['pred_price'][-zoom:], label='TFT Predicted', color='red', alpha=0.9, linestyle='--')
+        plt.title(f"TFT Prediction (Cloud Data) | Test Acc: {test_acc*100:.2f}% | MAE: {test_mae:.4f}")
         plt.legend()
         plt.grid(True, alpha=0.3)
         plt.show()

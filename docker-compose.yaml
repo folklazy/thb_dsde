@@ -1,0 +1,56 @@
+version: '3'
+services:
+  postgres:
+    image: postgres:13
+    environment:
+      - POSTGRES_USER=airflow
+      - POSTGRES_PASSWORD=airflow
+      - POSTGRES_DB=airflow
+    ports:
+      - "5432:5432"
+
+  airflow-webserver:
+    #image: apache/airflow:2.9.0
+    build: .
+    command: webserver
+    ports:
+      - "8080:8080"
+    environment:
+      - AIRFLOW__CORE__EXECUTOR=LocalExecutor
+      - AIRFLOW__DATABASE__SQL_ALCHEMY_CONN=postgresql+psycopg2://airflow:airflow@postgres/airflow
+      - AIRFLOW__CORE__FERNET_KEY=46BKJoQYlPPOexq0OhDZnIlNepKFf87WFwLbfzqDDho=
+      - AIRFLOW__CORE__LOAD_EXAMPLES=False
+      # [FIX] Must match the file on your disk
+      - GOOGLE_APPLICATION_CREDENTIALS=/opt/airflow/gcp_key.json
+    volumes:
+      - ./dags:/opt/airflow/dags
+      - ./logs:/opt/airflow/logs
+      - ./src:/opt/airflow/plugins/src
+      - ./data:/opt/airflow/data
+      - ./requirements.txt:/requirements.txt
+      # [FIX] Must match the file on your disk
+      - ./gcp_key.json:/opt/airflow/gcp_key.json
+    depends_on:
+      - postgres
+
+  airflow-scheduler:
+    #image: apache/airflow:2.9.0
+    build: .
+    command: scheduler
+    environment:
+      - AIRFLOW__CORE__EXECUTOR=LocalExecutor
+      - AIRFLOW__DATABASE__SQL_ALCHEMY_CONN=postgresql+psycopg2://airflow:airflow@postgres/airflow
+      - AIRFLOW__CORE__FERNET_KEY=46BKJoQYlPPOexq0OhDZnIlNepKFf87WFwLbfzqDDho=
+      - AIRFLOW__CORE__LOAD_EXAMPLES=False
+      # [FIX] Must match the file on your disk
+      - GOOGLE_APPLICATION_CREDENTIALS=/opt/airflow/gcp_key.json
+    volumes:
+      - ./dags:/opt/airflow/dags
+      - ./logs:/opt/airflow/logs
+      - ./src:/opt/airflow/plugins/src
+      - ./data:/opt/airflow/data
+      - ./requirements.txt:/requirements.txt
+      # [FIX] Must match the file on your disk
+      - ./gcp_key.json:/opt/airflow/gcp_key.json
+    depends_on:
+      - postgres
