@@ -75,3 +75,766 @@
 [2025-12-20T17:21:41.755+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:21:41.755+0000] {dag.py:3096} INFO - Sync 1 DAGs
 [2025-12-20T17:21:41.779+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:21:41.779+0000] {dag.py:3954} INFO - Setting next_dagrun for fx_data_pipeline_only to 2025-12-19 22:00:00+00:00, run_after=2025-12-22 22:00:00+00:00
 [2025-12-20T17:21:41.811+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/pipeline_dag.py took 0.274 seconds
+[2025-12-20T17:22:11.984+0000] {processor.py:161} INFO - Started process (PID=334) to work on /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:22:11.986+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/pipeline_dag.py for tasks to queue
+[2025-12-20T17:22:11.988+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:22:11.988+0000] {dagbag.py:540} INFO - Filling up the DagBag from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:22:12.040+0000] {processor.py:840} INFO - DAG(s) 'fx_data_pipeline_only' retrieved from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:22:12.064+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:22:12.063+0000] {dag.py:3096} INFO - Sync 1 DAGs
+[2025-12-20T17:22:12.088+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:22:12.087+0000] {dag.py:3954} INFO - Setting next_dagrun for fx_data_pipeline_only to 2025-12-19 22:00:00+00:00, run_after=2025-12-22 22:00:00+00:00
+[2025-12-20T17:22:12.107+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/pipeline_dag.py took 0.128 seconds
+[2025-12-20T17:22:42.272+0000] {processor.py:161} INFO - Started process (PID=339) to work on /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:22:42.273+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/pipeline_dag.py for tasks to queue
+[2025-12-20T17:22:42.275+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:22:42.275+0000] {dagbag.py:540} INFO - Filling up the DagBag from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:22:42.320+0000] {processor.py:840} INFO - DAG(s) 'fx_data_pipeline_only' retrieved from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:22:42.346+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:22:42.346+0000] {dag.py:3096} INFO - Sync 1 DAGs
+[2025-12-20T17:22:42.368+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:22:42.368+0000] {dag.py:3954} INFO - Setting next_dagrun for fx_data_pipeline_only to 2025-12-19 22:00:00+00:00, run_after=2025-12-22 22:00:00+00:00
+[2025-12-20T17:22:42.387+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/pipeline_dag.py took 0.119 seconds
+[2025-12-20T17:23:12.557+0000] {processor.py:161} INFO - Started process (PID=344) to work on /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:23:12.558+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/pipeline_dag.py for tasks to queue
+[2025-12-20T17:23:12.560+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:23:12.560+0000] {dagbag.py:540} INFO - Filling up the DagBag from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:23:12.603+0000] {processor.py:840} INFO - DAG(s) 'fx_data_pipeline_only' retrieved from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:23:12.627+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:23:12.626+0000] {dag.py:3096} INFO - Sync 1 DAGs
+[2025-12-20T17:23:12.649+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:23:12.649+0000] {dag.py:3954} INFO - Setting next_dagrun for fx_data_pipeline_only to 2025-12-19 22:00:00+00:00, run_after=2025-12-22 22:00:00+00:00
+[2025-12-20T17:23:12.671+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/pipeline_dag.py took 0.118 seconds
+[2025-12-20T17:23:42.720+0000] {processor.py:161} INFO - Started process (PID=349) to work on /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:23:42.721+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/pipeline_dag.py for tasks to queue
+[2025-12-20T17:23:42.723+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:23:42.723+0000] {dagbag.py:540} INFO - Filling up the DagBag from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:23:42.767+0000] {processor.py:840} INFO - DAG(s) 'fx_data_pipeline_only' retrieved from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:23:42.793+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:23:42.793+0000] {dag.py:3096} INFO - Sync 1 DAGs
+[2025-12-20T17:23:42.817+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:23:42.817+0000] {dag.py:3954} INFO - Setting next_dagrun for fx_data_pipeline_only to 2025-12-19 22:00:00+00:00, run_after=2025-12-22 22:00:00+00:00
+[2025-12-20T17:23:42.836+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/pipeline_dag.py took 0.121 seconds
+[2025-12-20T17:24:13.001+0000] {processor.py:161} INFO - Started process (PID=354) to work on /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:24:13.002+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/pipeline_dag.py for tasks to queue
+[2025-12-20T17:24:13.004+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:24:13.004+0000] {dagbag.py:540} INFO - Filling up the DagBag from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:24:13.052+0000] {processor.py:840} INFO - DAG(s) 'fx_data_pipeline_only' retrieved from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:24:13.079+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:24:13.079+0000] {dag.py:3096} INFO - Sync 1 DAGs
+[2025-12-20T17:24:13.103+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:24:13.103+0000] {dag.py:3954} INFO - Setting next_dagrun for fx_data_pipeline_only to 2025-12-19 22:00:00+00:00, run_after=2025-12-22 22:00:00+00:00
+[2025-12-20T17:24:13.123+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/pipeline_dag.py took 0.126 seconds
+[2025-12-20T17:24:43.171+0000] {processor.py:161} INFO - Started process (PID=359) to work on /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:24:43.172+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/pipeline_dag.py for tasks to queue
+[2025-12-20T17:24:43.174+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:24:43.174+0000] {dagbag.py:540} INFO - Filling up the DagBag from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:24:43.221+0000] {processor.py:840} INFO - DAG(s) 'fx_data_pipeline_only' retrieved from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:24:43.247+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:24:43.247+0000] {dag.py:3096} INFO - Sync 1 DAGs
+[2025-12-20T17:24:43.273+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:24:43.273+0000] {dag.py:3954} INFO - Setting next_dagrun for fx_data_pipeline_only to 2025-12-19 22:00:00+00:00, run_after=2025-12-22 22:00:00+00:00
+[2025-12-20T17:24:43.293+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/pipeline_dag.py took 0.126 seconds
+[2025-12-20T17:25:13.447+0000] {processor.py:161} INFO - Started process (PID=364) to work on /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:25:13.448+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/pipeline_dag.py for tasks to queue
+[2025-12-20T17:25:13.450+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:25:13.450+0000] {dagbag.py:540} INFO - Filling up the DagBag from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:25:13.492+0000] {processor.py:840} INFO - DAG(s) 'fx_data_pipeline_only' retrieved from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:25:13.518+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:25:13.517+0000] {dag.py:3096} INFO - Sync 1 DAGs
+[2025-12-20T17:25:13.540+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:25:13.539+0000] {dag.py:3954} INFO - Setting next_dagrun for fx_data_pipeline_only to 2025-12-19 22:00:00+00:00, run_after=2025-12-22 22:00:00+00:00
+[2025-12-20T17:25:13.558+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/pipeline_dag.py took 0.115 seconds
+[2025-12-20T17:25:43.620+0000] {processor.py:161} INFO - Started process (PID=369) to work on /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:25:43.622+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/pipeline_dag.py for tasks to queue
+[2025-12-20T17:25:43.624+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:25:43.624+0000] {dagbag.py:540} INFO - Filling up the DagBag from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:25:43.670+0000] {processor.py:840} INFO - DAG(s) 'fx_data_pipeline_only' retrieved from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:25:43.695+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:25:43.695+0000] {dag.py:3096} INFO - Sync 1 DAGs
+[2025-12-20T17:25:43.718+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:25:43.718+0000] {dag.py:3954} INFO - Setting next_dagrun for fx_data_pipeline_only to 2025-12-19 22:00:00+00:00, run_after=2025-12-22 22:00:00+00:00
+[2025-12-20T17:25:43.737+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/pipeline_dag.py took 0.122 seconds
+[2025-12-20T17:26:13.883+0000] {processor.py:161} INFO - Started process (PID=374) to work on /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:26:13.884+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/pipeline_dag.py for tasks to queue
+[2025-12-20T17:26:13.887+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:26:13.886+0000] {dagbag.py:540} INFO - Filling up the DagBag from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:26:13.934+0000] {processor.py:840} INFO - DAG(s) 'fx_data_pipeline_only' retrieved from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:26:13.959+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:26:13.959+0000] {dag.py:3096} INFO - Sync 1 DAGs
+[2025-12-20T17:26:13.982+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:26:13.981+0000] {dag.py:3954} INFO - Setting next_dagrun for fx_data_pipeline_only to 2025-12-19 22:00:00+00:00, run_after=2025-12-22 22:00:00+00:00
+[2025-12-20T17:26:14.002+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/pipeline_dag.py took 0.124 seconds
+[2025-12-20T17:26:44.048+0000] {processor.py:161} INFO - Started process (PID=379) to work on /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:26:44.049+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/pipeline_dag.py for tasks to queue
+[2025-12-20T17:26:44.051+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:26:44.050+0000] {dagbag.py:540} INFO - Filling up the DagBag from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:26:44.095+0000] {processor.py:840} INFO - DAG(s) 'fx_data_pipeline_only' retrieved from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:26:44.122+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:26:44.122+0000] {dag.py:3096} INFO - Sync 1 DAGs
+[2025-12-20T17:26:44.144+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:26:44.144+0000] {dag.py:3954} INFO - Setting next_dagrun for fx_data_pipeline_only to 2025-12-19 22:00:00+00:00, run_after=2025-12-22 22:00:00+00:00
+[2025-12-20T17:26:44.166+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/pipeline_dag.py took 0.123 seconds
+[2025-12-20T17:27:14.341+0000] {processor.py:161} INFO - Started process (PID=384) to work on /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:27:14.342+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/pipeline_dag.py for tasks to queue
+[2025-12-20T17:27:14.345+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:27:14.344+0000] {dagbag.py:540} INFO - Filling up the DagBag from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:27:14.391+0000] {processor.py:840} INFO - DAG(s) 'fx_data_pipeline_only' retrieved from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:27:14.419+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:27:14.418+0000] {dag.py:3096} INFO - Sync 1 DAGs
+[2025-12-20T17:27:14.441+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:27:14.440+0000] {dag.py:3954} INFO - Setting next_dagrun for fx_data_pipeline_only to 2025-12-19 22:00:00+00:00, run_after=2025-12-22 22:00:00+00:00
+[2025-12-20T17:27:14.461+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/pipeline_dag.py took 0.124 seconds
+[2025-12-20T17:27:44.511+0000] {processor.py:161} INFO - Started process (PID=389) to work on /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:27:44.512+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/pipeline_dag.py for tasks to queue
+[2025-12-20T17:27:44.514+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:27:44.514+0000] {dagbag.py:540} INFO - Filling up the DagBag from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:27:44.558+0000] {processor.py:840} INFO - DAG(s) 'fx_data_pipeline_only' retrieved from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:27:44.585+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:27:44.584+0000] {dag.py:3096} INFO - Sync 1 DAGs
+[2025-12-20T17:27:44.609+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:27:44.609+0000] {dag.py:3954} INFO - Setting next_dagrun for fx_data_pipeline_only to 2025-12-19 22:00:00+00:00, run_after=2025-12-22 22:00:00+00:00
+[2025-12-20T17:27:44.628+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/pipeline_dag.py took 0.123 seconds
+[2025-12-20T17:28:14.817+0000] {processor.py:161} INFO - Started process (PID=394) to work on /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:28:14.818+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/pipeline_dag.py for tasks to queue
+[2025-12-20T17:28:14.821+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:28:14.821+0000] {dagbag.py:540} INFO - Filling up the DagBag from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:28:14.907+0000] {processor.py:840} INFO - DAG(s) 'fx_data_pipeline_only' retrieved from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:28:14.948+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:28:14.948+0000] {dag.py:3096} INFO - Sync 1 DAGs
+[2025-12-20T17:28:14.981+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:28:14.980+0000] {dag.py:3954} INFO - Setting next_dagrun for fx_data_pipeline_only to 2025-12-19 22:00:00+00:00, run_after=2025-12-22 22:00:00+00:00
+[2025-12-20T17:28:15.008+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/pipeline_dag.py took 0.198 seconds
+[2025-12-20T17:28:45.202+0000] {processor.py:161} INFO - Started process (PID=399) to work on /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:28:45.203+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/pipeline_dag.py for tasks to queue
+[2025-12-20T17:28:45.207+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:28:45.206+0000] {dagbag.py:540} INFO - Filling up the DagBag from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:28:45.274+0000] {processor.py:840} INFO - DAG(s) 'fx_data_pipeline_only' retrieved from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:28:45.310+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:28:45.310+0000] {dag.py:3096} INFO - Sync 1 DAGs
+[2025-12-20T17:28:45.340+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:28:45.339+0000] {dag.py:3954} INFO - Setting next_dagrun for fx_data_pipeline_only to 2025-12-19 22:00:00+00:00, run_after=2025-12-22 22:00:00+00:00
+[2025-12-20T17:28:45.366+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/pipeline_dag.py took 0.172 seconds
+[2025-12-20T17:29:15.552+0000] {processor.py:161} INFO - Started process (PID=404) to work on /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:29:15.553+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/pipeline_dag.py for tasks to queue
+[2025-12-20T17:29:15.555+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:29:15.555+0000] {dagbag.py:540} INFO - Filling up the DagBag from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:29:15.603+0000] {processor.py:840} INFO - DAG(s) 'fx_data_pipeline_only' retrieved from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:29:15.628+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:29:15.628+0000] {dag.py:3096} INFO - Sync 1 DAGs
+[2025-12-20T17:29:15.651+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:29:15.651+0000] {dag.py:3954} INFO - Setting next_dagrun for fx_data_pipeline_only to 2025-12-19 22:00:00+00:00, run_after=2025-12-22 22:00:00+00:00
+[2025-12-20T17:29:15.671+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/pipeline_dag.py took 0.125 seconds
+[2025-12-20T17:29:45.727+0000] {processor.py:161} INFO - Started process (PID=409) to work on /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:29:45.728+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/pipeline_dag.py for tasks to queue
+[2025-12-20T17:29:45.730+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:29:45.730+0000] {dagbag.py:540} INFO - Filling up the DagBag from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:29:45.788+0000] {processor.py:840} INFO - DAG(s) 'fx_data_pipeline_only' retrieved from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:29:45.819+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:29:45.819+0000] {dag.py:3096} INFO - Sync 1 DAGs
+[2025-12-20T17:29:45.846+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:29:45.846+0000] {dag.py:3954} INFO - Setting next_dagrun for fx_data_pipeline_only to 2025-12-19 22:00:00+00:00, run_after=2025-12-22 22:00:00+00:00
+[2025-12-20T17:29:45.867+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/pipeline_dag.py took 0.145 seconds
+[2025-12-20T17:30:16.029+0000] {processor.py:161} INFO - Started process (PID=414) to work on /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:30:16.030+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/pipeline_dag.py for tasks to queue
+[2025-12-20T17:30:16.034+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:30:16.033+0000] {dagbag.py:540} INFO - Filling up the DagBag from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:30:16.152+0000] {processor.py:840} INFO - DAG(s) 'fx_data_pipeline_only' retrieved from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:30:16.386+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:30:16.386+0000] {dag.py:3096} INFO - Sync 1 DAGs
+[2025-12-20T17:30:16.410+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:30:16.410+0000] {dag.py:3954} INFO - Setting next_dagrun for fx_data_pipeline_only to 2025-12-19 22:00:00+00:00, run_after=2025-12-22 22:00:00+00:00
+[2025-12-20T17:30:16.438+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/pipeline_dag.py took 0.424 seconds
+[2025-12-20T17:30:46.624+0000] {processor.py:161} INFO - Started process (PID=419) to work on /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:30:46.626+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/pipeline_dag.py for tasks to queue
+[2025-12-20T17:30:46.629+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:30:46.629+0000] {dagbag.py:540} INFO - Filling up the DagBag from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:30:46.687+0000] {processor.py:840} INFO - DAG(s) 'fx_data_pipeline_only' retrieved from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:30:46.718+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:30:46.718+0000] {dag.py:3096} INFO - Sync 1 DAGs
+[2025-12-20T17:30:46.743+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:30:46.743+0000] {dag.py:3954} INFO - Setting next_dagrun for fx_data_pipeline_only to 2025-12-19 22:00:00+00:00, run_after=2025-12-22 22:00:00+00:00
+[2025-12-20T17:30:46.765+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/pipeline_dag.py took 0.149 seconds
+[2025-12-20T17:31:16.950+0000] {processor.py:161} INFO - Started process (PID=424) to work on /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:31:16.951+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/pipeline_dag.py for tasks to queue
+[2025-12-20T17:31:16.954+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:31:16.954+0000] {dagbag.py:540} INFO - Filling up the DagBag from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:31:17.003+0000] {processor.py:840} INFO - DAG(s) 'fx_data_pipeline_only' retrieved from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:31:17.031+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:31:17.031+0000] {dag.py:3096} INFO - Sync 1 DAGs
+[2025-12-20T17:31:17.053+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:31:17.053+0000] {dag.py:3954} INFO - Setting next_dagrun for fx_data_pipeline_only to 2025-12-19 22:00:00+00:00, run_after=2025-12-22 22:00:00+00:00
+[2025-12-20T17:31:17.072+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/pipeline_dag.py took 0.129 seconds
+[2025-12-20T17:31:47.241+0000] {processor.py:161} INFO - Started process (PID=429) to work on /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:31:47.242+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/pipeline_dag.py for tasks to queue
+[2025-12-20T17:31:47.245+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:31:47.244+0000] {dagbag.py:540} INFO - Filling up the DagBag from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:31:47.292+0000] {processor.py:840} INFO - DAG(s) 'fx_data_pipeline_only' retrieved from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:31:47.324+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:31:47.324+0000] {dag.py:3096} INFO - Sync 1 DAGs
+[2025-12-20T17:31:47.347+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:31:47.347+0000] {dag.py:3954} INFO - Setting next_dagrun for fx_data_pipeline_only to 2025-12-19 22:00:00+00:00, run_after=2025-12-22 22:00:00+00:00
+[2025-12-20T17:31:47.364+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/pipeline_dag.py took 0.128 seconds
+[2025-12-20T17:32:17.435+0000] {processor.py:161} INFO - Started process (PID=434) to work on /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:32:17.436+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/pipeline_dag.py for tasks to queue
+[2025-12-20T17:32:17.439+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:32:17.438+0000] {dagbag.py:540} INFO - Filling up the DagBag from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:32:17.493+0000] {processor.py:840} INFO - DAG(s) 'fx_data_pipeline_only' retrieved from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:32:17.522+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:32:17.522+0000] {dag.py:3096} INFO - Sync 1 DAGs
+[2025-12-20T17:32:17.544+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:32:17.544+0000] {dag.py:3954} INFO - Setting next_dagrun for fx_data_pipeline_only to 2025-12-19 22:00:00+00:00, run_after=2025-12-22 22:00:00+00:00
+[2025-12-20T17:32:17.563+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/pipeline_dag.py took 0.133 seconds
+[2025-12-20T17:32:47.696+0000] {processor.py:161} INFO - Started process (PID=439) to work on /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:32:47.697+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/pipeline_dag.py for tasks to queue
+[2025-12-20T17:32:47.699+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:32:47.699+0000] {dagbag.py:540} INFO - Filling up the DagBag from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:32:47.746+0000] {processor.py:840} INFO - DAG(s) 'fx_data_pipeline_only' retrieved from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:32:47.772+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:32:47.772+0000] {dag.py:3096} INFO - Sync 1 DAGs
+[2025-12-20T17:32:47.795+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:32:47.795+0000] {dag.py:3954} INFO - Setting next_dagrun for fx_data_pipeline_only to 2025-12-19 22:00:00+00:00, run_after=2025-12-22 22:00:00+00:00
+[2025-12-20T17:32:47.815+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/pipeline_dag.py took 0.124 seconds
+[2025-12-20T17:33:17.890+0000] {processor.py:161} INFO - Started process (PID=444) to work on /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:33:17.891+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/pipeline_dag.py for tasks to queue
+[2025-12-20T17:33:17.893+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:33:17.893+0000] {dagbag.py:540} INFO - Filling up the DagBag from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:33:17.940+0000] {processor.py:840} INFO - DAG(s) 'fx_data_pipeline_only' retrieved from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:33:17.967+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:33:17.967+0000] {dag.py:3096} INFO - Sync 1 DAGs
+[2025-12-20T17:33:17.989+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:33:17.989+0000] {dag.py:3954} INFO - Setting next_dagrun for fx_data_pipeline_only to 2025-12-19 22:00:00+00:00, run_after=2025-12-22 22:00:00+00:00
+[2025-12-20T17:33:18.008+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/pipeline_dag.py took 0.123 seconds
+[2025-12-20T17:33:48.139+0000] {processor.py:161} INFO - Started process (PID=449) to work on /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:33:48.140+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/pipeline_dag.py for tasks to queue
+[2025-12-20T17:33:48.142+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:33:48.142+0000] {dagbag.py:540} INFO - Filling up the DagBag from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:33:48.187+0000] {processor.py:840} INFO - DAG(s) 'fx_data_pipeline_only' retrieved from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:33:48.212+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:33:48.212+0000] {dag.py:3096} INFO - Sync 1 DAGs
+[2025-12-20T17:33:48.234+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:33:48.234+0000] {dag.py:3954} INFO - Setting next_dagrun for fx_data_pipeline_only to 2025-12-19 22:00:00+00:00, run_after=2025-12-22 22:00:00+00:00
+[2025-12-20T17:33:48.253+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/pipeline_dag.py took 0.119 seconds
+[2025-12-20T17:34:18.340+0000] {processor.py:161} INFO - Started process (PID=454) to work on /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:34:18.341+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/pipeline_dag.py for tasks to queue
+[2025-12-20T17:34:18.344+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:34:18.343+0000] {dagbag.py:540} INFO - Filling up the DagBag from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:34:18.390+0000] {processor.py:840} INFO - DAG(s) 'fx_data_pipeline_only' retrieved from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:34:18.417+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:34:18.417+0000] {dag.py:3096} INFO - Sync 1 DAGs
+[2025-12-20T17:34:18.441+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:34:18.440+0000] {dag.py:3954} INFO - Setting next_dagrun for fx_data_pipeline_only to 2025-12-19 22:00:00+00:00, run_after=2025-12-22 22:00:00+00:00
+[2025-12-20T17:34:18.458+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/pipeline_dag.py took 0.123 seconds
+[2025-12-20T17:34:48.577+0000] {processor.py:161} INFO - Started process (PID=459) to work on /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:34:48.577+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/pipeline_dag.py for tasks to queue
+[2025-12-20T17:34:48.580+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:34:48.579+0000] {dagbag.py:540} INFO - Filling up the DagBag from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:34:48.624+0000] {processor.py:840} INFO - DAG(s) 'fx_data_pipeline_only' retrieved from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:34:48.651+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:34:48.651+0000] {dag.py:3096} INFO - Sync 1 DAGs
+[2025-12-20T17:34:48.675+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:34:48.675+0000] {dag.py:3954} INFO - Setting next_dagrun for fx_data_pipeline_only to 2025-12-19 22:00:00+00:00, run_after=2025-12-22 22:00:00+00:00
+[2025-12-20T17:34:48.694+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/pipeline_dag.py took 0.123 seconds
+[2025-12-20T17:35:18.777+0000] {processor.py:161} INFO - Started process (PID=464) to work on /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:35:18.778+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/pipeline_dag.py for tasks to queue
+[2025-12-20T17:35:18.780+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:35:18.780+0000] {dagbag.py:540} INFO - Filling up the DagBag from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:35:18.827+0000] {processor.py:840} INFO - DAG(s) 'fx_data_pipeline_only' retrieved from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:35:18.854+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:35:18.854+0000] {dag.py:3096} INFO - Sync 1 DAGs
+[2025-12-20T17:35:18.877+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:35:18.877+0000] {dag.py:3954} INFO - Setting next_dagrun for fx_data_pipeline_only to 2025-12-19 22:00:00+00:00, run_after=2025-12-22 22:00:00+00:00
+[2025-12-20T17:35:18.897+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/pipeline_dag.py took 0.125 seconds
+[2025-12-20T17:35:49.016+0000] {processor.py:161} INFO - Started process (PID=469) to work on /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:35:49.017+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/pipeline_dag.py for tasks to queue
+[2025-12-20T17:35:49.019+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:35:49.019+0000] {dagbag.py:540} INFO - Filling up the DagBag from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:35:49.065+0000] {processor.py:840} INFO - DAG(s) 'fx_data_pipeline_only' retrieved from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:35:49.089+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:35:49.089+0000] {dag.py:3096} INFO - Sync 1 DAGs
+[2025-12-20T17:35:49.112+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:35:49.112+0000] {dag.py:3954} INFO - Setting next_dagrun for fx_data_pipeline_only to 2025-12-19 22:00:00+00:00, run_after=2025-12-22 22:00:00+00:00
+[2025-12-20T17:35:49.131+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/pipeline_dag.py took 0.119 seconds
+[2025-12-20T17:36:19.217+0000] {processor.py:161} INFO - Started process (PID=474) to work on /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:36:19.218+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/pipeline_dag.py for tasks to queue
+[2025-12-20T17:36:19.220+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:36:19.220+0000] {dagbag.py:540} INFO - Filling up the DagBag from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:36:19.264+0000] {processor.py:840} INFO - DAG(s) 'fx_data_pipeline_only' retrieved from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:36:19.291+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:36:19.291+0000] {dag.py:3096} INFO - Sync 1 DAGs
+[2025-12-20T17:36:19.316+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:36:19.315+0000] {dag.py:3954} INFO - Setting next_dagrun for fx_data_pipeline_only to 2025-12-19 22:00:00+00:00, run_after=2025-12-22 22:00:00+00:00
+[2025-12-20T17:36:19.337+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/pipeline_dag.py took 0.125 seconds
+[2025-12-20T17:36:49.455+0000] {processor.py:161} INFO - Started process (PID=479) to work on /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:36:49.456+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/pipeline_dag.py for tasks to queue
+[2025-12-20T17:36:49.459+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:36:49.458+0000] {dagbag.py:540} INFO - Filling up the DagBag from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:36:49.505+0000] {processor.py:840} INFO - DAG(s) 'fx_data_pipeline_only' retrieved from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:36:49.529+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:36:49.529+0000] {dag.py:3096} INFO - Sync 1 DAGs
+[2025-12-20T17:36:49.554+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:36:49.554+0000] {dag.py:3954} INFO - Setting next_dagrun for fx_data_pipeline_only to 2025-12-19 22:00:00+00:00, run_after=2025-12-22 22:00:00+00:00
+[2025-12-20T17:36:49.581+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/pipeline_dag.py took 0.131 seconds
+[2025-12-20T17:37:19.700+0000] {processor.py:161} INFO - Started process (PID=484) to work on /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:37:19.702+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/pipeline_dag.py for tasks to queue
+[2025-12-20T17:37:19.705+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:37:19.704+0000] {dagbag.py:540} INFO - Filling up the DagBag from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:37:19.762+0000] {processor.py:840} INFO - DAG(s) 'fx_data_pipeline_only' retrieved from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:37:19.787+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:37:19.787+0000] {dag.py:3096} INFO - Sync 1 DAGs
+[2025-12-20T17:37:19.813+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:37:19.812+0000] {dag.py:3954} INFO - Setting next_dagrun for fx_data_pipeline_only to 2025-12-19 22:00:00+00:00, run_after=2025-12-22 22:00:00+00:00
+[2025-12-20T17:37:19.833+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/pipeline_dag.py took 0.139 seconds
+[2025-12-20T17:37:49.909+0000] {processor.py:161} INFO - Started process (PID=489) to work on /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:37:49.909+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/pipeline_dag.py for tasks to queue
+[2025-12-20T17:37:49.912+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:37:49.911+0000] {dagbag.py:540} INFO - Filling up the DagBag from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:37:49.960+0000] {processor.py:840} INFO - DAG(s) 'fx_data_pipeline_only' retrieved from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:37:49.985+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:37:49.984+0000] {dag.py:3096} INFO - Sync 1 DAGs
+[2025-12-20T17:37:50.008+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:37:50.008+0000] {dag.py:3954} INFO - Setting next_dagrun for fx_data_pipeline_only to 2025-12-19 22:00:00+00:00, run_after=2025-12-22 22:00:00+00:00
+[2025-12-20T17:37:50.026+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/pipeline_dag.py took 0.123 seconds
+[2025-12-20T17:38:20.151+0000] {processor.py:161} INFO - Started process (PID=494) to work on /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:38:20.152+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/pipeline_dag.py for tasks to queue
+[2025-12-20T17:38:20.155+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:38:20.154+0000] {dagbag.py:540} INFO - Filling up the DagBag from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:38:20.202+0000] {processor.py:840} INFO - DAG(s) 'fx_data_pipeline_only' retrieved from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:38:20.226+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:38:20.226+0000] {dag.py:3096} INFO - Sync 1 DAGs
+[2025-12-20T17:38:20.249+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:38:20.249+0000] {dag.py:3954} INFO - Setting next_dagrun for fx_data_pipeline_only to 2025-12-19 22:00:00+00:00, run_after=2025-12-22 22:00:00+00:00
+[2025-12-20T17:38:20.271+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/pipeline_dag.py took 0.126 seconds
+[2025-12-20T17:38:50.347+0000] {processor.py:161} INFO - Started process (PID=499) to work on /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:38:50.348+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/pipeline_dag.py for tasks to queue
+[2025-12-20T17:38:50.350+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:38:50.350+0000] {dagbag.py:540} INFO - Filling up the DagBag from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:38:50.396+0000] {processor.py:840} INFO - DAG(s) 'fx_data_pipeline_only' retrieved from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:38:50.422+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:38:50.422+0000] {dag.py:3096} INFO - Sync 1 DAGs
+[2025-12-20T17:38:50.446+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:38:50.445+0000] {dag.py:3954} INFO - Setting next_dagrun for fx_data_pipeline_only to 2025-12-19 22:00:00+00:00, run_after=2025-12-22 22:00:00+00:00
+[2025-12-20T17:38:50.464+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/pipeline_dag.py took 0.122 seconds
+[2025-12-20T17:39:20.602+0000] {processor.py:161} INFO - Started process (PID=504) to work on /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:39:20.603+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/pipeline_dag.py for tasks to queue
+[2025-12-20T17:39:20.605+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:39:20.605+0000] {dagbag.py:540} INFO - Filling up the DagBag from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:39:20.653+0000] {processor.py:840} INFO - DAG(s) 'fx_data_pipeline_only' retrieved from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:39:20.680+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:39:20.680+0000] {dag.py:3096} INFO - Sync 1 DAGs
+[2025-12-20T17:39:20.704+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:39:20.703+0000] {dag.py:3954} INFO - Setting next_dagrun for fx_data_pipeline_only to 2025-12-19 22:00:00+00:00, run_after=2025-12-22 22:00:00+00:00
+[2025-12-20T17:39:20.723+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/pipeline_dag.py took 0.125 seconds
+[2025-12-20T17:39:50.779+0000] {processor.py:161} INFO - Started process (PID=509) to work on /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:39:50.780+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/pipeline_dag.py for tasks to queue
+[2025-12-20T17:39:50.782+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:39:50.782+0000] {dagbag.py:540} INFO - Filling up the DagBag from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:39:50.831+0000] {processor.py:840} INFO - DAG(s) 'fx_data_pipeline_only' retrieved from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:39:50.861+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:39:50.861+0000] {dag.py:3096} INFO - Sync 1 DAGs
+[2025-12-20T17:39:50.884+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:39:50.884+0000] {dag.py:3954} INFO - Setting next_dagrun for fx_data_pipeline_only to 2025-12-19 22:00:00+00:00, run_after=2025-12-22 22:00:00+00:00
+[2025-12-20T17:39:50.903+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/pipeline_dag.py took 0.129 seconds
+[2025-12-20T17:40:21.040+0000] {processor.py:161} INFO - Started process (PID=514) to work on /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:40:21.041+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/pipeline_dag.py for tasks to queue
+[2025-12-20T17:40:21.043+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:40:21.043+0000] {dagbag.py:540} INFO - Filling up the DagBag from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:40:21.091+0000] {processor.py:840} INFO - DAG(s) 'fx_data_pipeline_only' retrieved from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:40:21.116+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:40:21.116+0000] {dag.py:3096} INFO - Sync 1 DAGs
+[2025-12-20T17:40:21.138+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:40:21.138+0000] {dag.py:3954} INFO - Setting next_dagrun for fx_data_pipeline_only to 2025-12-19 22:00:00+00:00, run_after=2025-12-22 22:00:00+00:00
+[2025-12-20T17:40:21.157+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/pipeline_dag.py took 0.122 seconds
+[2025-12-20T17:40:51.216+0000] {processor.py:161} INFO - Started process (PID=519) to work on /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:40:51.217+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/pipeline_dag.py for tasks to queue
+[2025-12-20T17:40:51.219+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:40:51.218+0000] {dagbag.py:540} INFO - Filling up the DagBag from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:40:51.269+0000] {processor.py:840} INFO - DAG(s) 'fx_data_pipeline_only' retrieved from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:40:51.296+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:40:51.296+0000] {dag.py:3096} INFO - Sync 1 DAGs
+[2025-12-20T17:40:51.318+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:40:51.318+0000] {dag.py:3954} INFO - Setting next_dagrun for fx_data_pipeline_only to 2025-12-19 22:00:00+00:00, run_after=2025-12-22 22:00:00+00:00
+[2025-12-20T17:40:51.337+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/pipeline_dag.py took 0.126 seconds
+[2025-12-20T17:41:21.477+0000] {processor.py:161} INFO - Started process (PID=524) to work on /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:41:21.478+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/pipeline_dag.py for tasks to queue
+[2025-12-20T17:41:21.481+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:41:21.480+0000] {dagbag.py:540} INFO - Filling up the DagBag from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:41:21.527+0000] {processor.py:840} INFO - DAG(s) 'fx_data_pipeline_only' retrieved from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:41:21.555+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:41:21.554+0000] {dag.py:3096} INFO - Sync 1 DAGs
+[2025-12-20T17:41:21.577+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:41:21.577+0000] {dag.py:3954} INFO - Setting next_dagrun for fx_data_pipeline_only to 2025-12-19 22:00:00+00:00, run_after=2025-12-22 22:00:00+00:00
+[2025-12-20T17:41:21.598+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/pipeline_dag.py took 0.125 seconds
+[2025-12-20T17:41:51.654+0000] {processor.py:161} INFO - Started process (PID=529) to work on /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:41:51.655+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/pipeline_dag.py for tasks to queue
+[2025-12-20T17:41:51.657+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:41:51.657+0000] {dagbag.py:540} INFO - Filling up the DagBag from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:41:51.706+0000] {processor.py:840} INFO - DAG(s) 'fx_data_pipeline_only' retrieved from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:41:51.733+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:41:51.733+0000] {dag.py:3096} INFO - Sync 1 DAGs
+[2025-12-20T17:41:51.756+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:41:51.755+0000] {dag.py:3954} INFO - Setting next_dagrun for fx_data_pipeline_only to 2025-12-19 22:00:00+00:00, run_after=2025-12-22 22:00:00+00:00
+[2025-12-20T17:41:51.775+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/pipeline_dag.py took 0.126 seconds
+[2025-12-20T17:42:21.949+0000] {processor.py:161} INFO - Started process (PID=534) to work on /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:42:21.950+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/pipeline_dag.py for tasks to queue
+[2025-12-20T17:42:21.952+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:42:21.952+0000] {dagbag.py:540} INFO - Filling up the DagBag from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:42:22.001+0000] {processor.py:840} INFO - DAG(s) 'fx_data_pipeline_only' retrieved from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:42:22.030+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:42:22.030+0000] {dag.py:3096} INFO - Sync 1 DAGs
+[2025-12-20T17:42:22.055+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:42:22.055+0000] {dag.py:3954} INFO - Setting next_dagrun for fx_data_pipeline_only to 2025-12-19 22:00:00+00:00, run_after=2025-12-22 22:00:00+00:00
+[2025-12-20T17:42:22.076+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/pipeline_dag.py took 0.132 seconds
+[2025-12-20T17:42:52.248+0000] {processor.py:161} INFO - Started process (PID=539) to work on /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:42:52.249+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/pipeline_dag.py for tasks to queue
+[2025-12-20T17:42:52.251+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:42:52.251+0000] {dagbag.py:540} INFO - Filling up the DagBag from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:42:52.297+0000] {processor.py:840} INFO - DAG(s) 'fx_data_pipeline_only' retrieved from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:42:52.324+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:42:52.323+0000] {dag.py:3096} INFO - Sync 1 DAGs
+[2025-12-20T17:42:52.348+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:42:52.348+0000] {dag.py:3954} INFO - Setting next_dagrun for fx_data_pipeline_only to 2025-12-19 22:00:00+00:00, run_after=2025-12-22 22:00:00+00:00
+[2025-12-20T17:42:52.365+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/pipeline_dag.py took 0.122 seconds
+[2025-12-20T17:43:22.448+0000] {processor.py:161} INFO - Started process (PID=544) to work on /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:43:22.451+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/pipeline_dag.py for tasks to queue
+[2025-12-20T17:43:22.453+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:43:22.452+0000] {dagbag.py:540} INFO - Filling up the DagBag from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:43:22.502+0000] {processor.py:840} INFO - DAG(s) 'fx_data_pipeline_only' retrieved from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:43:22.528+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:43:22.528+0000] {dag.py:3096} INFO - Sync 1 DAGs
+[2025-12-20T17:43:22.550+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:43:22.549+0000] {dag.py:3954} INFO - Setting next_dagrun for fx_data_pipeline_only to 2025-12-19 22:00:00+00:00, run_after=2025-12-22 22:00:00+00:00
+[2025-12-20T17:43:22.574+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/pipeline_dag.py took 0.141 seconds
+[2025-12-20T17:43:52.695+0000] {processor.py:161} INFO - Started process (PID=549) to work on /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:43:52.696+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/pipeline_dag.py for tasks to queue
+[2025-12-20T17:43:52.698+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:43:52.698+0000] {dagbag.py:540} INFO - Filling up the DagBag from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:43:52.746+0000] {processor.py:840} INFO - DAG(s) 'fx_data_pipeline_only' retrieved from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:43:52.768+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:43:52.768+0000] {dag.py:3096} INFO - Sync 1 DAGs
+[2025-12-20T17:43:52.791+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:43:52.790+0000] {dag.py:3954} INFO - Setting next_dagrun for fx_data_pipeline_only to 2025-12-19 22:00:00+00:00, run_after=2025-12-22 22:00:00+00:00
+[2025-12-20T17:43:52.810+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/pipeline_dag.py took 0.120 seconds
+[2025-12-20T17:44:22.903+0000] {processor.py:161} INFO - Started process (PID=554) to work on /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:44:22.904+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/pipeline_dag.py for tasks to queue
+[2025-12-20T17:44:22.906+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:44:22.905+0000] {dagbag.py:540} INFO - Filling up the DagBag from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:44:22.952+0000] {processor.py:840} INFO - DAG(s) 'fx_data_pipeline_only' retrieved from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:44:22.975+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:44:22.975+0000] {dag.py:3096} INFO - Sync 1 DAGs
+[2025-12-20T17:44:22.997+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:44:22.997+0000] {dag.py:3954} INFO - Setting next_dagrun for fx_data_pipeline_only to 2025-12-19 22:00:00+00:00, run_after=2025-12-22 22:00:00+00:00
+[2025-12-20T17:44:23.018+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/pipeline_dag.py took 0.120 seconds
+[2025-12-20T17:44:53.141+0000] {processor.py:161} INFO - Started process (PID=559) to work on /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:44:53.142+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/pipeline_dag.py for tasks to queue
+[2025-12-20T17:44:53.144+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:44:53.144+0000] {dagbag.py:540} INFO - Filling up the DagBag from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:44:53.189+0000] {processor.py:840} INFO - DAG(s) 'fx_data_pipeline_only' retrieved from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:44:53.214+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:44:53.213+0000] {dag.py:3096} INFO - Sync 1 DAGs
+[2025-12-20T17:44:53.235+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:44:53.235+0000] {dag.py:3954} INFO - Setting next_dagrun for fx_data_pipeline_only to 2025-12-19 22:00:00+00:00, run_after=2025-12-22 22:00:00+00:00
+[2025-12-20T17:44:53.254+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/pipeline_dag.py took 0.118 seconds
+[2025-12-20T17:45:23.346+0000] {processor.py:161} INFO - Started process (PID=564) to work on /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:45:23.347+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/pipeline_dag.py for tasks to queue
+[2025-12-20T17:45:23.350+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:45:23.350+0000] {dagbag.py:540} INFO - Filling up the DagBag from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:45:23.399+0000] {processor.py:840} INFO - DAG(s) 'fx_data_pipeline_only' retrieved from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:45:23.428+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:45:23.427+0000] {dag.py:3096} INFO - Sync 1 DAGs
+[2025-12-20T17:45:23.451+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:45:23.451+0000] {dag.py:3954} INFO - Setting next_dagrun for fx_data_pipeline_only to 2025-12-19 22:00:00+00:00, run_after=2025-12-22 22:00:00+00:00
+[2025-12-20T17:45:23.471+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/pipeline_dag.py took 0.130 seconds
+[2025-12-20T17:45:53.581+0000] {processor.py:161} INFO - Started process (PID=569) to work on /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:45:53.582+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/pipeline_dag.py for tasks to queue
+[2025-12-20T17:45:53.586+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:45:53.585+0000] {dagbag.py:540} INFO - Filling up the DagBag from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:45:53.635+0000] {processor.py:840} INFO - DAG(s) 'fx_data_pipeline_only' retrieved from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:45:53.661+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:45:53.661+0000] {dag.py:3096} INFO - Sync 1 DAGs
+[2025-12-20T17:45:53.684+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:45:53.683+0000] {dag.py:3954} INFO - Setting next_dagrun for fx_data_pipeline_only to 2025-12-19 22:00:00+00:00, run_after=2025-12-22 22:00:00+00:00
+[2025-12-20T17:45:53.702+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/pipeline_dag.py took 0.127 seconds
+[2025-12-20T17:46:23.801+0000] {processor.py:161} INFO - Started process (PID=574) to work on /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:46:23.803+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/pipeline_dag.py for tasks to queue
+[2025-12-20T17:46:23.806+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:46:23.805+0000] {dagbag.py:540} INFO - Filling up the DagBag from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:46:23.858+0000] {processor.py:840} INFO - DAG(s) 'fx_data_pipeline_only' retrieved from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:46:23.885+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:46:23.885+0000] {dag.py:3096} INFO - Sync 1 DAGs
+[2025-12-20T17:46:23.909+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:46:23.909+0000] {dag.py:3954} INFO - Setting next_dagrun for fx_data_pipeline_only to 2025-12-19 22:00:00+00:00, run_after=2025-12-22 22:00:00+00:00
+[2025-12-20T17:46:23.928+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/pipeline_dag.py took 0.134 seconds
+[2025-12-20T17:46:54.022+0000] {processor.py:161} INFO - Started process (PID=579) to work on /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:46:54.023+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/pipeline_dag.py for tasks to queue
+[2025-12-20T17:46:54.026+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:46:54.025+0000] {dagbag.py:540} INFO - Filling up the DagBag from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:46:54.074+0000] {processor.py:840} INFO - DAG(s) 'fx_data_pipeline_only' retrieved from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:46:54.099+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:46:54.099+0000] {dag.py:3096} INFO - Sync 1 DAGs
+[2025-12-20T17:46:54.123+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:46:54.122+0000] {dag.py:3954} INFO - Setting next_dagrun for fx_data_pipeline_only to 2025-12-19 22:00:00+00:00, run_after=2025-12-22 22:00:00+00:00
+[2025-12-20T17:46:54.144+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/pipeline_dag.py took 0.127 seconds
+[2025-12-20T17:47:24.276+0000] {processor.py:161} INFO - Started process (PID=584) to work on /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:47:24.277+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/pipeline_dag.py for tasks to queue
+[2025-12-20T17:47:24.280+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:47:24.279+0000] {dagbag.py:540} INFO - Filling up the DagBag from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:47:24.328+0000] {processor.py:840} INFO - DAG(s) 'fx_data_pipeline_only' retrieved from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:47:24.355+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:47:24.354+0000] {dag.py:3096} INFO - Sync 1 DAGs
+[2025-12-20T17:47:24.377+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:47:24.376+0000] {dag.py:3954} INFO - Setting next_dagrun for fx_data_pipeline_only to 2025-12-19 22:00:00+00:00, run_after=2025-12-22 22:00:00+00:00
+[2025-12-20T17:47:24.396+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/pipeline_dag.py took 0.127 seconds
+[2025-12-20T17:47:54.456+0000] {processor.py:161} INFO - Started process (PID=589) to work on /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:47:54.457+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/pipeline_dag.py for tasks to queue
+[2025-12-20T17:47:54.460+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:47:54.459+0000] {dagbag.py:540} INFO - Filling up the DagBag from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:47:54.502+0000] {processor.py:840} INFO - DAG(s) 'fx_data_pipeline_only' retrieved from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:47:54.527+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:47:54.527+0000] {dag.py:3096} INFO - Sync 1 DAGs
+[2025-12-20T17:47:54.551+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:47:54.551+0000] {dag.py:3954} INFO - Setting next_dagrun for fx_data_pipeline_only to 2025-12-19 22:00:00+00:00, run_after=2025-12-22 22:00:00+00:00
+[2025-12-20T17:47:54.570+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/pipeline_dag.py took 0.118 seconds
+[2025-12-20T17:48:24.728+0000] {processor.py:161} INFO - Started process (PID=594) to work on /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:48:24.729+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/pipeline_dag.py for tasks to queue
+[2025-12-20T17:48:24.732+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:48:24.732+0000] {dagbag.py:540} INFO - Filling up the DagBag from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:48:24.779+0000] {processor.py:840} INFO - DAG(s) 'fx_data_pipeline_only' retrieved from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:48:24.805+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:48:24.805+0000] {dag.py:3096} INFO - Sync 1 DAGs
+[2025-12-20T17:48:24.828+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:48:24.828+0000] {dag.py:3954} INFO - Setting next_dagrun for fx_data_pipeline_only to 2025-12-19 22:00:00+00:00, run_after=2025-12-22 22:00:00+00:00
+[2025-12-20T17:48:24.846+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/pipeline_dag.py took 0.123 seconds
+[2025-12-20T17:48:54.900+0000] {processor.py:161} INFO - Started process (PID=599) to work on /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:48:54.901+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/pipeline_dag.py for tasks to queue
+[2025-12-20T17:48:54.904+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:48:54.903+0000] {dagbag.py:540} INFO - Filling up the DagBag from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:48:54.951+0000] {processor.py:840} INFO - DAG(s) 'fx_data_pipeline_only' retrieved from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:48:54.978+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:48:54.978+0000] {dag.py:3096} INFO - Sync 1 DAGs
+[2025-12-20T17:48:55.001+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:48:55.001+0000] {dag.py:3954} INFO - Setting next_dagrun for fx_data_pipeline_only to 2025-12-19 22:00:00+00:00, run_after=2025-12-22 22:00:00+00:00
+[2025-12-20T17:48:55.018+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/pipeline_dag.py took 0.123 seconds
+[2025-12-20T17:49:25.184+0000] {processor.py:161} INFO - Started process (PID=604) to work on /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:49:25.185+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/pipeline_dag.py for tasks to queue
+[2025-12-20T17:49:25.187+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:49:25.187+0000] {dagbag.py:540} INFO - Filling up the DagBag from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:49:25.234+0000] {processor.py:840} INFO - DAG(s) 'fx_data_pipeline_only' retrieved from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:49:25.260+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:49:25.260+0000] {dag.py:3096} INFO - Sync 1 DAGs
+[2025-12-20T17:49:25.283+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:49:25.283+0000] {dag.py:3954} INFO - Setting next_dagrun for fx_data_pipeline_only to 2025-12-19 22:00:00+00:00, run_after=2025-12-22 22:00:00+00:00
+[2025-12-20T17:49:25.302+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/pipeline_dag.py took 0.123 seconds
+[2025-12-20T17:49:55.359+0000] {processor.py:161} INFO - Started process (PID=609) to work on /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:49:55.360+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/pipeline_dag.py for tasks to queue
+[2025-12-20T17:49:55.362+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:49:55.362+0000] {dagbag.py:540} INFO - Filling up the DagBag from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:49:55.408+0000] {processor.py:840} INFO - DAG(s) 'fx_data_pipeline_only' retrieved from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:49:55.435+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:49:55.435+0000] {dag.py:3096} INFO - Sync 1 DAGs
+[2025-12-20T17:49:55.458+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:49:55.458+0000] {dag.py:3954} INFO - Setting next_dagrun for fx_data_pipeline_only to 2025-12-19 22:00:00+00:00, run_after=2025-12-22 22:00:00+00:00
+[2025-12-20T17:49:55.477+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/pipeline_dag.py took 0.123 seconds
+[2025-12-20T17:50:25.629+0000] {processor.py:161} INFO - Started process (PID=614) to work on /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:50:25.630+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/pipeline_dag.py for tasks to queue
+[2025-12-20T17:50:25.632+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:50:25.632+0000] {dagbag.py:540} INFO - Filling up the DagBag from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:50:25.676+0000] {processor.py:840} INFO - DAG(s) 'fx_data_pipeline_only' retrieved from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:50:25.702+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:50:25.702+0000] {dag.py:3096} INFO - Sync 1 DAGs
+[2025-12-20T17:50:25.726+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:50:25.726+0000] {dag.py:3954} INFO - Setting next_dagrun for fx_data_pipeline_only to 2025-12-19 22:00:00+00:00, run_after=2025-12-22 22:00:00+00:00
+[2025-12-20T17:50:25.747+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/pipeline_dag.py took 0.122 seconds
+[2025-12-20T17:50:55.803+0000] {processor.py:161} INFO - Started process (PID=619) to work on /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:50:55.804+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/pipeline_dag.py for tasks to queue
+[2025-12-20T17:50:55.806+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:50:55.806+0000] {dagbag.py:540} INFO - Filling up the DagBag from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:50:55.854+0000] {processor.py:840} INFO - DAG(s) 'fx_data_pipeline_only' retrieved from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:50:55.883+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:50:55.883+0000] {dag.py:3096} INFO - Sync 1 DAGs
+[2025-12-20T17:50:55.906+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:50:55.906+0000] {dag.py:3954} INFO - Setting next_dagrun for fx_data_pipeline_only to 2025-12-19 22:00:00+00:00, run_after=2025-12-22 22:00:00+00:00
+[2025-12-20T17:50:55.924+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/pipeline_dag.py took 0.128 seconds
+[2025-12-20T17:51:26.082+0000] {processor.py:161} INFO - Started process (PID=624) to work on /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:51:26.083+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/pipeline_dag.py for tasks to queue
+[2025-12-20T17:51:26.085+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:51:26.085+0000] {dagbag.py:540} INFO - Filling up the DagBag from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:51:26.129+0000] {processor.py:840} INFO - DAG(s) 'fx_data_pipeline_only' retrieved from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:51:26.155+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:51:26.154+0000] {dag.py:3096} INFO - Sync 1 DAGs
+[2025-12-20T17:51:26.177+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:51:26.177+0000] {dag.py:3954} INFO - Setting next_dagrun for fx_data_pipeline_only to 2025-12-19 22:00:00+00:00, run_after=2025-12-22 22:00:00+00:00
+[2025-12-20T17:51:26.196+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/pipeline_dag.py took 0.118 seconds
+[2025-12-20T17:51:56.255+0000] {processor.py:161} INFO - Started process (PID=629) to work on /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:51:56.256+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/pipeline_dag.py for tasks to queue
+[2025-12-20T17:51:56.258+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:51:56.258+0000] {dagbag.py:540} INFO - Filling up the DagBag from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:51:56.303+0000] {processor.py:840} INFO - DAG(s) 'fx_data_pipeline_only' retrieved from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:51:56.329+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:51:56.329+0000] {dag.py:3096} INFO - Sync 1 DAGs
+[2025-12-20T17:51:56.351+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:51:56.351+0000] {dag.py:3954} INFO - Setting next_dagrun for fx_data_pipeline_only to 2025-12-19 22:00:00+00:00, run_after=2025-12-22 22:00:00+00:00
+[2025-12-20T17:51:56.369+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/pipeline_dag.py took 0.119 seconds
+[2025-12-20T17:52:26.539+0000] {processor.py:161} INFO - Started process (PID=634) to work on /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:52:26.540+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/pipeline_dag.py for tasks to queue
+[2025-12-20T17:52:26.542+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:52:26.542+0000] {dagbag.py:540} INFO - Filling up the DagBag from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:52:26.587+0000] {processor.py:840} INFO - DAG(s) 'fx_data_pipeline_only' retrieved from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:52:26.612+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:52:26.612+0000] {dag.py:3096} INFO - Sync 1 DAGs
+[2025-12-20T17:52:26.634+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:52:26.634+0000] {dag.py:3954} INFO - Setting next_dagrun for fx_data_pipeline_only to 2025-12-19 22:00:00+00:00, run_after=2025-12-22 22:00:00+00:00
+[2025-12-20T17:52:26.653+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/pipeline_dag.py took 0.118 seconds
+[2025-12-20T17:52:56.706+0000] {processor.py:161} INFO - Started process (PID=639) to work on /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:52:56.707+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/pipeline_dag.py for tasks to queue
+[2025-12-20T17:52:56.709+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:52:56.709+0000] {dagbag.py:540} INFO - Filling up the DagBag from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:52:56.752+0000] {processor.py:840} INFO - DAG(s) 'fx_data_pipeline_only' retrieved from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:52:56.783+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:52:56.782+0000] {dag.py:3096} INFO - Sync 1 DAGs
+[2025-12-20T17:52:56.806+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:52:56.806+0000] {dag.py:3954} INFO - Setting next_dagrun for fx_data_pipeline_only to 2025-12-19 22:00:00+00:00, run_after=2025-12-22 22:00:00+00:00
+[2025-12-20T17:52:56.825+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/pipeline_dag.py took 0.124 seconds
+[2025-12-20T17:53:26.980+0000] {processor.py:161} INFO - Started process (PID=644) to work on /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:53:26.981+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/pipeline_dag.py for tasks to queue
+[2025-12-20T17:53:26.984+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:53:26.983+0000] {dagbag.py:540} INFO - Filling up the DagBag from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:53:27.036+0000] {processor.py:840} INFO - DAG(s) 'fx_data_pipeline_only' retrieved from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:53:27.059+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:53:27.059+0000] {dag.py:3096} INFO - Sync 1 DAGs
+[2025-12-20T17:53:27.081+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:53:27.081+0000] {dag.py:3954} INFO - Setting next_dagrun for fx_data_pipeline_only to 2025-12-19 22:00:00+00:00, run_after=2025-12-22 22:00:00+00:00
+[2025-12-20T17:53:27.102+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/pipeline_dag.py took 0.127 seconds
+[2025-12-20T17:53:57.150+0000] {processor.py:161} INFO - Started process (PID=649) to work on /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:53:57.151+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/pipeline_dag.py for tasks to queue
+[2025-12-20T17:53:57.153+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:53:57.153+0000] {dagbag.py:540} INFO - Filling up the DagBag from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:53:57.198+0000] {processor.py:840} INFO - DAG(s) 'fx_data_pipeline_only' retrieved from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:53:57.222+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:53:57.222+0000] {dag.py:3096} INFO - Sync 1 DAGs
+[2025-12-20T17:53:57.245+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:53:57.245+0000] {dag.py:3954} INFO - Setting next_dagrun for fx_data_pipeline_only to 2025-12-19 22:00:00+00:00, run_after=2025-12-22 22:00:00+00:00
+[2025-12-20T17:53:57.265+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/pipeline_dag.py took 0.120 seconds
+[2025-12-20T17:54:27.426+0000] {processor.py:161} INFO - Started process (PID=654) to work on /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:54:27.427+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/pipeline_dag.py for tasks to queue
+[2025-12-20T17:54:27.429+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:54:27.429+0000] {dagbag.py:540} INFO - Filling up the DagBag from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:54:27.489+0000] {processor.py:840} INFO - DAG(s) 'fx_data_pipeline_only' retrieved from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:54:27.518+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:54:27.518+0000] {dag.py:3096} INFO - Sync 1 DAGs
+[2025-12-20T17:54:27.543+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:54:27.543+0000] {dag.py:3954} INFO - Setting next_dagrun for fx_data_pipeline_only to 2025-12-19 22:00:00+00:00, run_after=2025-12-22 22:00:00+00:00
+[2025-12-20T17:54:27.564+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/pipeline_dag.py took 0.143 seconds
+[2025-12-20T17:54:57.730+0000] {processor.py:161} INFO - Started process (PID=659) to work on /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:54:57.731+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/pipeline_dag.py for tasks to queue
+[2025-12-20T17:54:57.733+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:54:57.733+0000] {dagbag.py:540} INFO - Filling up the DagBag from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:54:57.776+0000] {processor.py:840} INFO - DAG(s) 'fx_data_pipeline_only' retrieved from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:54:57.802+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:54:57.802+0000] {dag.py:3096} INFO - Sync 1 DAGs
+[2025-12-20T17:54:57.825+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:54:57.825+0000] {dag.py:3954} INFO - Setting next_dagrun for fx_data_pipeline_only to 2025-12-19 22:00:00+00:00, run_after=2025-12-22 22:00:00+00:00
+[2025-12-20T17:54:57.844+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/pipeline_dag.py took 0.119 seconds
+[2025-12-20T17:55:28.012+0000] {processor.py:161} INFO - Started process (PID=664) to work on /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:55:28.013+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/pipeline_dag.py for tasks to queue
+[2025-12-20T17:55:28.015+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:55:28.015+0000] {dagbag.py:540} INFO - Filling up the DagBag from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:55:28.060+0000] {processor.py:840} INFO - DAG(s) 'fx_data_pipeline_only' retrieved from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:55:28.083+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:55:28.083+0000] {dag.py:3096} INFO - Sync 1 DAGs
+[2025-12-20T17:55:28.105+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:55:28.105+0000] {dag.py:3954} INFO - Setting next_dagrun for fx_data_pipeline_only to 2025-12-19 22:00:00+00:00, run_after=2025-12-22 22:00:00+00:00
+[2025-12-20T17:55:28.125+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/pipeline_dag.py took 0.119 seconds
+[2025-12-20T17:55:58.299+0000] {processor.py:161} INFO - Started process (PID=669) to work on /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:55:58.300+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/pipeline_dag.py for tasks to queue
+[2025-12-20T17:55:58.302+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:55:58.302+0000] {dagbag.py:540} INFO - Filling up the DagBag from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:55:58.351+0000] {processor.py:840} INFO - DAG(s) 'fx_data_pipeline_only' retrieved from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:55:58.377+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:55:58.377+0000] {dag.py:3096} INFO - Sync 1 DAGs
+[2025-12-20T17:55:58.400+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:55:58.399+0000] {dag.py:3954} INFO - Setting next_dagrun for fx_data_pipeline_only to 2025-12-19 22:00:00+00:00, run_after=2025-12-22 22:00:00+00:00
+[2025-12-20T17:55:58.420+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/pipeline_dag.py took 0.126 seconds
+[2025-12-20T17:56:28.468+0000] {processor.py:161} INFO - Started process (PID=674) to work on /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:56:28.469+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/pipeline_dag.py for tasks to queue
+[2025-12-20T17:56:28.471+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:56:28.471+0000] {dagbag.py:540} INFO - Filling up the DagBag from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:56:28.517+0000] {processor.py:840} INFO - DAG(s) 'fx_data_pipeline_only' retrieved from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:56:28.543+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:56:28.543+0000] {dag.py:3096} INFO - Sync 1 DAGs
+[2025-12-20T17:56:28.571+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:56:28.570+0000] {dag.py:3954} INFO - Setting next_dagrun for fx_data_pipeline_only to 2025-12-19 22:00:00+00:00, run_after=2025-12-22 22:00:00+00:00
+[2025-12-20T17:56:28.593+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/pipeline_dag.py took 0.130 seconds
+[2025-12-20T17:56:58.765+0000] {processor.py:161} INFO - Started process (PID=679) to work on /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:56:58.765+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/pipeline_dag.py for tasks to queue
+[2025-12-20T17:56:58.768+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:56:58.767+0000] {dagbag.py:540} INFO - Filling up the DagBag from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:56:58.821+0000] {processor.py:840} INFO - DAG(s) 'fx_data_pipeline_only' retrieved from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:56:58.853+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:56:58.853+0000] {dag.py:3096} INFO - Sync 1 DAGs
+[2025-12-20T17:56:58.883+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:56:58.883+0000] {dag.py:3954} INFO - Setting next_dagrun for fx_data_pipeline_only to 2025-12-19 22:00:00+00:00, run_after=2025-12-22 22:00:00+00:00
+[2025-12-20T17:56:58.901+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/pipeline_dag.py took 0.141 seconds
+[2025-12-20T17:57:29.070+0000] {processor.py:161} INFO - Started process (PID=684) to work on /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:57:29.071+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/pipeline_dag.py for tasks to queue
+[2025-12-20T17:57:29.073+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:57:29.073+0000] {dagbag.py:540} INFO - Filling up the DagBag from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:57:29.117+0000] {processor.py:840} INFO - DAG(s) 'fx_data_pipeline_only' retrieved from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:57:29.143+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:57:29.142+0000] {dag.py:3096} INFO - Sync 1 DAGs
+[2025-12-20T17:57:29.166+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:57:29.166+0000] {dag.py:3954} INFO - Setting next_dagrun for fx_data_pipeline_only to 2025-12-19 22:00:00+00:00, run_after=2025-12-22 22:00:00+00:00
+[2025-12-20T17:57:29.186+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/pipeline_dag.py took 0.121 seconds
+[2025-12-20T17:57:59.233+0000] {processor.py:161} INFO - Started process (PID=689) to work on /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:57:59.234+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/pipeline_dag.py for tasks to queue
+[2025-12-20T17:57:59.236+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:57:59.236+0000] {dagbag.py:540} INFO - Filling up the DagBag from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:57:59.281+0000] {processor.py:840} INFO - DAG(s) 'fx_data_pipeline_only' retrieved from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:57:59.310+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:57:59.310+0000] {dag.py:3096} INFO - Sync 1 DAGs
+[2025-12-20T17:57:59.336+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:57:59.336+0000] {dag.py:3954} INFO - Setting next_dagrun for fx_data_pipeline_only to 2025-12-19 22:00:00+00:00, run_after=2025-12-22 22:00:00+00:00
+[2025-12-20T17:57:59.356+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/pipeline_dag.py took 0.128 seconds
+[2025-12-20T17:58:29.528+0000] {processor.py:161} INFO - Started process (PID=694) to work on /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:58:29.530+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/pipeline_dag.py for tasks to queue
+[2025-12-20T17:58:29.534+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:58:29.534+0000] {dagbag.py:540} INFO - Filling up the DagBag from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:58:29.584+0000] {processor.py:840} INFO - DAG(s) 'fx_data_pipeline_only' retrieved from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:58:29.612+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:58:29.611+0000] {dag.py:3096} INFO - Sync 1 DAGs
+[2025-12-20T17:58:29.638+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:58:29.638+0000] {dag.py:3954} INFO - Setting next_dagrun for fx_data_pipeline_only to 2025-12-19 22:00:00+00:00, run_after=2025-12-22 22:00:00+00:00
+[2025-12-20T17:58:29.656+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/pipeline_dag.py took 0.141 seconds
+[2025-12-20T17:58:59.831+0000] {processor.py:161} INFO - Started process (PID=699) to work on /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:58:59.832+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/pipeline_dag.py for tasks to queue
+[2025-12-20T17:58:59.834+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:58:59.834+0000] {dagbag.py:540} INFO - Filling up the DagBag from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:58:59.882+0000] {processor.py:840} INFO - DAG(s) 'fx_data_pipeline_only' retrieved from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:58:59.909+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:58:59.909+0000] {dag.py:3096} INFO - Sync 1 DAGs
+[2025-12-20T17:58:59.934+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:58:59.934+0000] {dag.py:3954} INFO - Setting next_dagrun for fx_data_pipeline_only to 2025-12-19 22:00:00+00:00, run_after=2025-12-22 22:00:00+00:00
+[2025-12-20T17:58:59.954+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/pipeline_dag.py took 0.128 seconds
+[2025-12-20T17:59:30.127+0000] {processor.py:161} INFO - Started process (PID=704) to work on /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:59:30.128+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/pipeline_dag.py for tasks to queue
+[2025-12-20T17:59:30.130+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:59:30.130+0000] {dagbag.py:540} INFO - Filling up the DagBag from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:59:30.175+0000] {processor.py:840} INFO - DAG(s) 'fx_data_pipeline_only' retrieved from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T17:59:30.198+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:59:30.198+0000] {dag.py:3096} INFO - Sync 1 DAGs
+[2025-12-20T17:59:30.219+0000] {logging_mixin.py:188} INFO - [2025-12-20T17:59:30.218+0000] {dag.py:3954} INFO - Setting next_dagrun for fx_data_pipeline_only to 2025-12-19 22:00:00+00:00, run_after=2025-12-22 22:00:00+00:00
+[2025-12-20T17:59:30.239+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/pipeline_dag.py took 0.118 seconds
+[2025-12-20T18:00:00.294+0000] {processor.py:161} INFO - Started process (PID=709) to work on /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T18:00:00.295+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/pipeline_dag.py for tasks to queue
+[2025-12-20T18:00:00.298+0000] {logging_mixin.py:188} INFO - [2025-12-20T18:00:00.297+0000] {dagbag.py:540} INFO - Filling up the DagBag from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T18:00:00.348+0000] {processor.py:840} INFO - DAG(s) 'fx_data_pipeline_only' retrieved from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T18:00:00.377+0000] {logging_mixin.py:188} INFO - [2025-12-20T18:00:00.376+0000] {dag.py:3096} INFO - Sync 1 DAGs
+[2025-12-20T18:00:00.401+0000] {logging_mixin.py:188} INFO - [2025-12-20T18:00:00.401+0000] {dag.py:3954} INFO - Setting next_dagrun for fx_data_pipeline_only to 2025-12-19 22:00:00+00:00, run_after=2025-12-22 22:00:00+00:00
+[2025-12-20T18:00:00.423+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/pipeline_dag.py took 0.134 seconds
+[2025-12-20T18:00:30.570+0000] {processor.py:161} INFO - Started process (PID=714) to work on /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T18:00:30.571+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/pipeline_dag.py for tasks to queue
+[2025-12-20T18:00:30.573+0000] {logging_mixin.py:188} INFO - [2025-12-20T18:00:30.573+0000] {dagbag.py:540} INFO - Filling up the DagBag from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T18:00:30.617+0000] {processor.py:840} INFO - DAG(s) 'fx_data_pipeline_only' retrieved from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T18:00:30.642+0000] {logging_mixin.py:188} INFO - [2025-12-20T18:00:30.642+0000] {dag.py:3096} INFO - Sync 1 DAGs
+[2025-12-20T18:00:30.664+0000] {logging_mixin.py:188} INFO - [2025-12-20T18:00:30.664+0000] {dag.py:3954} INFO - Setting next_dagrun for fx_data_pipeline_only to 2025-12-19 22:00:00+00:00, run_after=2025-12-22 22:00:00+00:00
+[2025-12-20T18:00:30.682+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/pipeline_dag.py took 0.117 seconds
+[2025-12-20T18:01:00.764+0000] {processor.py:161} INFO - Started process (PID=719) to work on /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T18:01:00.766+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/pipeline_dag.py for tasks to queue
+[2025-12-20T18:01:00.769+0000] {logging_mixin.py:188} INFO - [2025-12-20T18:01:00.768+0000] {dagbag.py:540} INFO - Filling up the DagBag from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T18:01:00.843+0000] {processor.py:840} INFO - DAG(s) 'fx_data_pipeline_only' retrieved from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T18:01:00.879+0000] {logging_mixin.py:188} INFO - [2025-12-20T18:01:00.879+0000] {dag.py:3096} INFO - Sync 1 DAGs
+[2025-12-20T18:01:00.904+0000] {logging_mixin.py:188} INFO - [2025-12-20T18:01:00.903+0000] {dag.py:3954} INFO - Setting next_dagrun for fx_data_pipeline_only to 2025-12-19 22:00:00+00:00, run_after=2025-12-22 22:00:00+00:00
+[2025-12-20T18:01:00.924+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/pipeline_dag.py took 0.167 seconds
+[2025-12-20T18:01:30.997+0000] {processor.py:161} INFO - Started process (PID=724) to work on /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T18:01:30.998+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/pipeline_dag.py for tasks to queue
+[2025-12-20T18:01:31.000+0000] {logging_mixin.py:188} INFO - [2025-12-20T18:01:31.000+0000] {dagbag.py:540} INFO - Filling up the DagBag from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T18:01:31.044+0000] {processor.py:840} INFO - DAG(s) 'fx_data_pipeline_only' retrieved from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T18:01:31.071+0000] {logging_mixin.py:188} INFO - [2025-12-20T18:01:31.070+0000] {dag.py:3096} INFO - Sync 1 DAGs
+[2025-12-20T18:01:31.093+0000] {logging_mixin.py:188} INFO - [2025-12-20T18:01:31.093+0000] {dag.py:3954} INFO - Setting next_dagrun for fx_data_pipeline_only to 2025-12-19 22:00:00+00:00, run_after=2025-12-22 22:00:00+00:00
+[2025-12-20T18:01:31.112+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/pipeline_dag.py took 0.123 seconds
+[2025-12-20T18:02:01.254+0000] {processor.py:161} INFO - Started process (PID=729) to work on /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T18:02:01.255+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/pipeline_dag.py for tasks to queue
+[2025-12-20T18:02:01.257+0000] {logging_mixin.py:188} INFO - [2025-12-20T18:02:01.257+0000] {dagbag.py:540} INFO - Filling up the DagBag from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T18:02:01.300+0000] {processor.py:840} INFO - DAG(s) 'fx_data_pipeline_only' retrieved from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T18:02:01.324+0000] {logging_mixin.py:188} INFO - [2025-12-20T18:02:01.324+0000] {dag.py:3096} INFO - Sync 1 DAGs
+[2025-12-20T18:02:01.348+0000] {logging_mixin.py:188} INFO - [2025-12-20T18:02:01.348+0000] {dag.py:3954} INFO - Setting next_dagrun for fx_data_pipeline_only to 2025-12-19 22:00:00+00:00, run_after=2025-12-22 22:00:00+00:00
+[2025-12-20T18:02:01.367+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/pipeline_dag.py took 0.118 seconds
+[2025-12-20T18:02:31.433+0000] {processor.py:161} INFO - Started process (PID=734) to work on /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T18:02:31.434+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/pipeline_dag.py for tasks to queue
+[2025-12-20T18:02:31.436+0000] {logging_mixin.py:188} INFO - [2025-12-20T18:02:31.436+0000] {dagbag.py:540} INFO - Filling up the DagBag from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T18:02:31.491+0000] {processor.py:840} INFO - DAG(s) 'fx_data_pipeline_only' retrieved from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T18:02:31.520+0000] {logging_mixin.py:188} INFO - [2025-12-20T18:02:31.520+0000] {dag.py:3096} INFO - Sync 1 DAGs
+[2025-12-20T18:02:31.551+0000] {logging_mixin.py:188} INFO - [2025-12-20T18:02:31.551+0000] {dag.py:3954} INFO - Setting next_dagrun for fx_data_pipeline_only to 2025-12-19 22:00:00+00:00, run_after=2025-12-22 22:00:00+00:00
+[2025-12-20T18:02:31.577+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/pipeline_dag.py took 0.149 seconds
+[2025-12-20T18:03:01.691+0000] {processor.py:161} INFO - Started process (PID=739) to work on /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T18:03:01.692+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/pipeline_dag.py for tasks to queue
+[2025-12-20T18:03:01.694+0000] {logging_mixin.py:188} INFO - [2025-12-20T18:03:01.694+0000] {dagbag.py:540} INFO - Filling up the DagBag from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T18:03:01.739+0000] {processor.py:840} INFO - DAG(s) 'fx_data_pipeline_only' retrieved from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T18:03:01.766+0000] {logging_mixin.py:188} INFO - [2025-12-20T18:03:01.766+0000] {dag.py:3096} INFO - Sync 1 DAGs
+[2025-12-20T18:03:01.791+0000] {logging_mixin.py:188} INFO - [2025-12-20T18:03:01.791+0000] {dag.py:3954} INFO - Setting next_dagrun for fx_data_pipeline_only to 2025-12-19 22:00:00+00:00, run_after=2025-12-22 22:00:00+00:00
+[2025-12-20T18:03:01.812+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/pipeline_dag.py took 0.126 seconds
+[2025-12-20T18:03:31.902+0000] {processor.py:161} INFO - Started process (PID=744) to work on /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T18:03:31.903+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/pipeline_dag.py for tasks to queue
+[2025-12-20T18:03:31.906+0000] {logging_mixin.py:188} INFO - [2025-12-20T18:03:31.905+0000] {dagbag.py:540} INFO - Filling up the DagBag from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T18:03:31.950+0000] {processor.py:840} INFO - DAG(s) 'fx_data_pipeline_only' retrieved from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T18:03:31.976+0000] {logging_mixin.py:188} INFO - [2025-12-20T18:03:31.976+0000] {dag.py:3096} INFO - Sync 1 DAGs
+[2025-12-20T18:03:31.998+0000] {logging_mixin.py:188} INFO - [2025-12-20T18:03:31.998+0000] {dag.py:3954} INFO - Setting next_dagrun for fx_data_pipeline_only to 2025-12-19 22:00:00+00:00, run_after=2025-12-22 22:00:00+00:00
+[2025-12-20T18:03:32.017+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/pipeline_dag.py took 0.120 seconds
+[2025-12-20T18:04:02.136+0000] {processor.py:161} INFO - Started process (PID=749) to work on /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T18:04:02.137+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/pipeline_dag.py for tasks to queue
+[2025-12-20T18:04:02.140+0000] {logging_mixin.py:188} INFO - [2025-12-20T18:04:02.138+0000] {dagbag.py:540} INFO - Filling up the DagBag from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T18:04:02.186+0000] {processor.py:840} INFO - DAG(s) 'fx_data_pipeline_only' retrieved from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T18:04:02.208+0000] {logging_mixin.py:188} INFO - [2025-12-20T18:04:02.208+0000] {dag.py:3096} INFO - Sync 1 DAGs
+[2025-12-20T18:04:02.230+0000] {logging_mixin.py:188} INFO - [2025-12-20T18:04:02.230+0000] {dag.py:3954} INFO - Setting next_dagrun for fx_data_pipeline_only to 2025-12-19 22:00:00+00:00, run_after=2025-12-22 22:00:00+00:00
+[2025-12-20T18:04:02.250+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/pipeline_dag.py took 0.120 seconds
+[2025-12-20T18:04:32.350+0000] {processor.py:161} INFO - Started process (PID=754) to work on /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T18:04:32.351+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/pipeline_dag.py for tasks to queue
+[2025-12-20T18:04:32.354+0000] {logging_mixin.py:188} INFO - [2025-12-20T18:04:32.353+0000] {dagbag.py:540} INFO - Filling up the DagBag from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T18:04:32.402+0000] {processor.py:840} INFO - DAG(s) 'fx_data_pipeline_only' retrieved from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T18:04:32.427+0000] {logging_mixin.py:188} INFO - [2025-12-20T18:04:32.427+0000] {dag.py:3096} INFO - Sync 1 DAGs
+[2025-12-20T18:04:32.450+0000] {logging_mixin.py:188} INFO - [2025-12-20T18:04:32.450+0000] {dag.py:3954} INFO - Setting next_dagrun for fx_data_pipeline_only to 2025-12-19 22:00:00+00:00, run_after=2025-12-22 22:00:00+00:00
+[2025-12-20T18:04:32.472+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/pipeline_dag.py took 0.128 seconds
+[2025-12-20T18:05:02.566+0000] {processor.py:161} INFO - Started process (PID=759) to work on /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T18:05:02.567+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/pipeline_dag.py for tasks to queue
+[2025-12-20T18:05:02.570+0000] {logging_mixin.py:188} INFO - [2025-12-20T18:05:02.570+0000] {dagbag.py:540} INFO - Filling up the DagBag from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T18:05:02.621+0000] {processor.py:840} INFO - DAG(s) 'fx_data_pipeline_only' retrieved from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T18:05:02.646+0000] {logging_mixin.py:188} INFO - [2025-12-20T18:05:02.646+0000] {dag.py:3096} INFO - Sync 1 DAGs
+[2025-12-20T18:05:02.668+0000] {logging_mixin.py:188} INFO - [2025-12-20T18:05:02.668+0000] {dag.py:3954} INFO - Setting next_dagrun for fx_data_pipeline_only to 2025-12-19 22:00:00+00:00, run_after=2025-12-22 22:00:00+00:00
+[2025-12-20T18:05:02.688+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/pipeline_dag.py took 0.126 seconds
+[2025-12-20T18:05:32.783+0000] {processor.py:161} INFO - Started process (PID=764) to work on /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T18:05:32.784+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/pipeline_dag.py for tasks to queue
+[2025-12-20T18:05:32.787+0000] {logging_mixin.py:188} INFO - [2025-12-20T18:05:32.786+0000] {dagbag.py:540} INFO - Filling up the DagBag from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T18:05:32.836+0000] {processor.py:840} INFO - DAG(s) 'fx_data_pipeline_only' retrieved from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T18:05:32.863+0000] {logging_mixin.py:188} INFO - [2025-12-20T18:05:32.862+0000] {dag.py:3096} INFO - Sync 1 DAGs
+[2025-12-20T18:05:32.885+0000] {logging_mixin.py:188} INFO - [2025-12-20T18:05:32.885+0000] {dag.py:3954} INFO - Setting next_dagrun for fx_data_pipeline_only to 2025-12-19 22:00:00+00:00, run_after=2025-12-22 22:00:00+00:00
+[2025-12-20T18:05:32.903+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/pipeline_dag.py took 0.125 seconds
+[2025-12-20T18:06:02.999+0000] {processor.py:161} INFO - Started process (PID=769) to work on /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T18:06:03.000+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/pipeline_dag.py for tasks to queue
+[2025-12-20T18:06:03.002+0000] {logging_mixin.py:188} INFO - [2025-12-20T18:06:03.002+0000] {dagbag.py:540} INFO - Filling up the DagBag from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T18:06:03.046+0000] {processor.py:840} INFO - DAG(s) 'fx_data_pipeline_only' retrieved from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T18:06:03.071+0000] {logging_mixin.py:188} INFO - [2025-12-20T18:06:03.070+0000] {dag.py:3096} INFO - Sync 1 DAGs
+[2025-12-20T18:06:03.098+0000] {logging_mixin.py:188} INFO - [2025-12-20T18:06:03.098+0000] {dag.py:3954} INFO - Setting next_dagrun for fx_data_pipeline_only to 2025-12-19 22:00:00+00:00, run_after=2025-12-22 22:00:00+00:00
+[2025-12-20T18:06:03.125+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/pipeline_dag.py took 0.131 seconds
+[2025-12-20T18:06:33.240+0000] {processor.py:161} INFO - Started process (PID=774) to work on /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T18:06:33.242+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/pipeline_dag.py for tasks to queue
+[2025-12-20T18:06:33.247+0000] {logging_mixin.py:188} INFO - [2025-12-20T18:06:33.246+0000] {dagbag.py:540} INFO - Filling up the DagBag from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T18:06:33.308+0000] {processor.py:840} INFO - DAG(s) 'fx_data_pipeline_only' retrieved from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T18:06:33.341+0000] {logging_mixin.py:188} INFO - [2025-12-20T18:06:33.340+0000] {dag.py:3096} INFO - Sync 1 DAGs
+[2025-12-20T18:06:33.370+0000] {logging_mixin.py:188} INFO - [2025-12-20T18:06:33.370+0000] {dag.py:3954} INFO - Setting next_dagrun for fx_data_pipeline_only to 2025-12-19 22:00:00+00:00, run_after=2025-12-22 22:00:00+00:00
+[2025-12-20T18:06:33.394+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/pipeline_dag.py took 0.168 seconds
+[2025-12-20T18:07:03.472+0000] {processor.py:161} INFO - Started process (PID=779) to work on /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T18:07:03.473+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/pipeline_dag.py for tasks to queue
+[2025-12-20T18:07:03.476+0000] {logging_mixin.py:188} INFO - [2025-12-20T18:07:03.475+0000] {dagbag.py:540} INFO - Filling up the DagBag from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T18:07:03.547+0000] {processor.py:840} INFO - DAG(s) 'fx_data_pipeline_only' retrieved from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T18:07:03.591+0000] {logging_mixin.py:188} INFO - [2025-12-20T18:07:03.591+0000] {dag.py:3096} INFO - Sync 1 DAGs
+[2025-12-20T18:07:03.630+0000] {logging_mixin.py:188} INFO - [2025-12-20T18:07:03.629+0000] {dag.py:3954} INFO - Setting next_dagrun for fx_data_pipeline_only to 2025-12-19 22:00:00+00:00, run_after=2025-12-22 22:00:00+00:00
+[2025-12-20T18:07:03.660+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/pipeline_dag.py took 0.195 seconds
+[2025-12-20T18:07:33.829+0000] {processor.py:161} INFO - Started process (PID=784) to work on /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T18:07:33.830+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/pipeline_dag.py for tasks to queue
+[2025-12-20T18:07:33.833+0000] {logging_mixin.py:188} INFO - [2025-12-20T18:07:33.833+0000] {dagbag.py:540} INFO - Filling up the DagBag from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T18:07:33.892+0000] {processor.py:840} INFO - DAG(s) 'fx_data_pipeline_only' retrieved from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T18:07:33.919+0000] {logging_mixin.py:188} INFO - [2025-12-20T18:07:33.919+0000] {dag.py:3096} INFO - Sync 1 DAGs
+[2025-12-20T18:07:33.946+0000] {logging_mixin.py:188} INFO - [2025-12-20T18:07:33.945+0000] {dag.py:3954} INFO - Setting next_dagrun for fx_data_pipeline_only to 2025-12-19 22:00:00+00:00, run_after=2025-12-22 22:00:00+00:00
+[2025-12-20T18:07:33.964+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/pipeline_dag.py took 0.142 seconds
+[2025-12-20T18:08:04.126+0000] {processor.py:161} INFO - Started process (PID=789) to work on /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T18:08:04.127+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/pipeline_dag.py for tasks to queue
+[2025-12-20T18:08:04.129+0000] {logging_mixin.py:188} INFO - [2025-12-20T18:08:04.129+0000] {dagbag.py:540} INFO - Filling up the DagBag from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T18:08:04.174+0000] {processor.py:840} INFO - DAG(s) 'fx_data_pipeline_only' retrieved from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T18:08:04.197+0000] {logging_mixin.py:188} INFO - [2025-12-20T18:08:04.197+0000] {dag.py:3096} INFO - Sync 1 DAGs
+[2025-12-20T18:08:04.219+0000] {logging_mixin.py:188} INFO - [2025-12-20T18:08:04.219+0000] {dag.py:3954} INFO - Setting next_dagrun for fx_data_pipeline_only to 2025-12-19 22:00:00+00:00, run_after=2025-12-22 22:00:00+00:00
+[2025-12-20T18:08:04.239+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/pipeline_dag.py took 0.119 seconds
+[2025-12-20T18:08:34.408+0000] {processor.py:161} INFO - Started process (PID=794) to work on /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T18:08:34.410+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/pipeline_dag.py for tasks to queue
+[2025-12-20T18:08:34.413+0000] {logging_mixin.py:188} INFO - [2025-12-20T18:08:34.412+0000] {dagbag.py:540} INFO - Filling up the DagBag from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T18:08:34.470+0000] {processor.py:840} INFO - DAG(s) 'fx_data_pipeline_only' retrieved from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T18:08:34.499+0000] {logging_mixin.py:188} INFO - [2025-12-20T18:08:34.498+0000] {dag.py:3096} INFO - Sync 1 DAGs
+[2025-12-20T18:08:34.527+0000] {logging_mixin.py:188} INFO - [2025-12-20T18:08:34.527+0000] {dag.py:3954} INFO - Setting next_dagrun for fx_data_pipeline_only to 2025-12-19 22:00:00+00:00, run_after=2025-12-22 22:00:00+00:00
+[2025-12-20T18:08:34.548+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/pipeline_dag.py took 0.148 seconds
+[2025-12-20T18:09:04.712+0000] {processor.py:161} INFO - Started process (PID=799) to work on /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T18:09:04.713+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/pipeline_dag.py for tasks to queue
+[2025-12-20T18:09:04.716+0000] {logging_mixin.py:188} INFO - [2025-12-20T18:09:04.716+0000] {dagbag.py:540} INFO - Filling up the DagBag from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T18:09:04.769+0000] {processor.py:840} INFO - DAG(s) 'fx_data_pipeline_only' retrieved from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T18:09:04.798+0000] {logging_mixin.py:188} INFO - [2025-12-20T18:09:04.797+0000] {dag.py:3096} INFO - Sync 1 DAGs
+[2025-12-20T18:09:04.824+0000] {logging_mixin.py:188} INFO - [2025-12-20T18:09:04.824+0000] {dag.py:3954} INFO - Setting next_dagrun for fx_data_pipeline_only to 2025-12-19 22:00:00+00:00, run_after=2025-12-22 22:00:00+00:00
+[2025-12-20T18:09:04.845+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/pipeline_dag.py took 0.138 seconds
+[2025-12-20T18:09:35.015+0000] {processor.py:161} INFO - Started process (PID=804) to work on /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T18:09:35.016+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/pipeline_dag.py for tasks to queue
+[2025-12-20T18:09:35.018+0000] {logging_mixin.py:188} INFO - [2025-12-20T18:09:35.018+0000] {dagbag.py:540} INFO - Filling up the DagBag from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T18:09:35.063+0000] {processor.py:840} INFO - DAG(s) 'fx_data_pipeline_only' retrieved from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T18:09:35.089+0000] {logging_mixin.py:188} INFO - [2025-12-20T18:09:35.089+0000] {dag.py:3096} INFO - Sync 1 DAGs
+[2025-12-20T18:09:35.114+0000] {logging_mixin.py:188} INFO - [2025-12-20T18:09:35.114+0000] {dag.py:3954} INFO - Setting next_dagrun for fx_data_pipeline_only to 2025-12-19 22:00:00+00:00, run_after=2025-12-22 22:00:00+00:00
+[2025-12-20T18:09:35.133+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/pipeline_dag.py took 0.123 seconds
+[2025-12-20T18:10:05.303+0000] {processor.py:161} INFO - Started process (PID=809) to work on /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T18:10:05.304+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/pipeline_dag.py for tasks to queue
+[2025-12-20T18:10:05.307+0000] {logging_mixin.py:188} INFO - [2025-12-20T18:10:05.307+0000] {dagbag.py:540} INFO - Filling up the DagBag from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T18:10:05.395+0000] {processor.py:840} INFO - DAG(s) 'fx_data_pipeline_only' retrieved from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T18:10:05.437+0000] {logging_mixin.py:188} INFO - [2025-12-20T18:10:05.437+0000] {dag.py:3096} INFO - Sync 1 DAGs
+[2025-12-20T18:10:05.465+0000] {logging_mixin.py:188} INFO - [2025-12-20T18:10:05.464+0000] {dag.py:3954} INFO - Setting next_dagrun for fx_data_pipeline_only to 2025-12-19 22:00:00+00:00, run_after=2025-12-22 22:00:00+00:00
+[2025-12-20T18:10:05.486+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/pipeline_dag.py took 0.188 seconds
+[2025-12-20T18:10:35.659+0000] {processor.py:161} INFO - Started process (PID=814) to work on /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T18:10:35.661+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/pipeline_dag.py for tasks to queue
+[2025-12-20T18:10:35.663+0000] {logging_mixin.py:188} INFO - [2025-12-20T18:10:35.663+0000] {dagbag.py:540} INFO - Filling up the DagBag from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T18:10:35.715+0000] {processor.py:840} INFO - DAG(s) 'fx_data_pipeline_only' retrieved from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T18:10:35.742+0000] {logging_mixin.py:188} INFO - [2025-12-20T18:10:35.742+0000] {dag.py:3096} INFO - Sync 1 DAGs
+[2025-12-20T18:10:35.768+0000] {logging_mixin.py:188} INFO - [2025-12-20T18:10:35.768+0000] {dag.py:3954} INFO - Setting next_dagrun for fx_data_pipeline_only to 2025-12-19 22:00:00+00:00, run_after=2025-12-22 22:00:00+00:00
+[2025-12-20T18:10:35.790+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/pipeline_dag.py took 0.136 seconds
+[2025-12-20T18:11:05.954+0000] {processor.py:161} INFO - Started process (PID=819) to work on /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T18:11:05.955+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/pipeline_dag.py for tasks to queue
+[2025-12-20T18:11:05.957+0000] {logging_mixin.py:188} INFO - [2025-12-20T18:11:05.957+0000] {dagbag.py:540} INFO - Filling up the DagBag from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T18:11:06.000+0000] {processor.py:840} INFO - DAG(s) 'fx_data_pipeline_only' retrieved from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T18:11:06.025+0000] {logging_mixin.py:188} INFO - [2025-12-20T18:11:06.024+0000] {dag.py:3096} INFO - Sync 1 DAGs
+[2025-12-20T18:11:06.046+0000] {logging_mixin.py:188} INFO - [2025-12-20T18:11:06.046+0000] {dag.py:3954} INFO - Setting next_dagrun for fx_data_pipeline_only to 2025-12-19 22:00:00+00:00, run_after=2025-12-22 22:00:00+00:00
+[2025-12-20T18:11:06.066+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/pipeline_dag.py took 0.117 seconds
+[2025-12-20T18:11:36.227+0000] {processor.py:161} INFO - Started process (PID=824) to work on /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T18:11:36.228+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/pipeline_dag.py for tasks to queue
+[2025-12-20T18:11:36.230+0000] {logging_mixin.py:188} INFO - [2025-12-20T18:11:36.230+0000] {dagbag.py:540} INFO - Filling up the DagBag from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T18:11:36.285+0000] {processor.py:840} INFO - DAG(s) 'fx_data_pipeline_only' retrieved from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T18:11:36.315+0000] {logging_mixin.py:188} INFO - [2025-12-20T18:11:36.314+0000] {dag.py:3096} INFO - Sync 1 DAGs
+[2025-12-20T18:11:36.343+0000] {logging_mixin.py:188} INFO - [2025-12-20T18:11:36.342+0000] {dag.py:3954} INFO - Setting next_dagrun for fx_data_pipeline_only to 2025-12-19 22:00:00+00:00, run_after=2025-12-22 22:00:00+00:00
+[2025-12-20T18:11:36.366+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/pipeline_dag.py took 0.145 seconds
+[2025-12-20T18:12:06.557+0000] {processor.py:161} INFO - Started process (PID=829) to work on /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T18:12:06.558+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/pipeline_dag.py for tasks to queue
+[2025-12-20T18:12:06.561+0000] {logging_mixin.py:188} INFO - [2025-12-20T18:12:06.561+0000] {dagbag.py:540} INFO - Filling up the DagBag from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T18:12:06.616+0000] {processor.py:840} INFO - DAG(s) 'fx_data_pipeline_only' retrieved from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T18:12:06.644+0000] {logging_mixin.py:188} INFO - [2025-12-20T18:12:06.644+0000] {dag.py:3096} INFO - Sync 1 DAGs
+[2025-12-20T18:12:06.671+0000] {logging_mixin.py:188} INFO - [2025-12-20T18:12:06.671+0000] {dag.py:3954} INFO - Setting next_dagrun for fx_data_pipeline_only to 2025-12-19 22:00:00+00:00, run_after=2025-12-22 22:00:00+00:00
+[2025-12-20T18:12:06.693+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/pipeline_dag.py took 0.142 seconds
+[2025-12-20T18:12:36.858+0000] {processor.py:161} INFO - Started process (PID=834) to work on /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T18:12:36.859+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/pipeline_dag.py for tasks to queue
+[2025-12-20T18:12:36.862+0000] {logging_mixin.py:188} INFO - [2025-12-20T18:12:36.861+0000] {dagbag.py:540} INFO - Filling up the DagBag from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T18:12:36.915+0000] {processor.py:840} INFO - DAG(s) 'fx_data_pipeline_only' retrieved from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T18:12:36.942+0000] {logging_mixin.py:188} INFO - [2025-12-20T18:12:36.942+0000] {dag.py:3096} INFO - Sync 1 DAGs
+[2025-12-20T18:12:36.968+0000] {logging_mixin.py:188} INFO - [2025-12-20T18:12:36.967+0000] {dag.py:3954} INFO - Setting next_dagrun for fx_data_pipeline_only to 2025-12-19 22:00:00+00:00, run_after=2025-12-22 22:00:00+00:00
+[2025-12-20T18:12:36.988+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/pipeline_dag.py took 0.135 seconds
+[2025-12-20T18:13:07.155+0000] {processor.py:161} INFO - Started process (PID=839) to work on /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T18:13:07.156+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/pipeline_dag.py for tasks to queue
+[2025-12-20T18:13:07.159+0000] {logging_mixin.py:188} INFO - [2025-12-20T18:13:07.158+0000] {dagbag.py:540} INFO - Filling up the DagBag from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T18:13:07.205+0000] {processor.py:840} INFO - DAG(s) 'fx_data_pipeline_only' retrieved from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T18:13:07.232+0000] {logging_mixin.py:188} INFO - [2025-12-20T18:13:07.232+0000] {dag.py:3096} INFO - Sync 1 DAGs
+[2025-12-20T18:13:07.256+0000] {logging_mixin.py:188} INFO - [2025-12-20T18:13:07.256+0000] {dag.py:3954} INFO - Setting next_dagrun for fx_data_pipeline_only to 2025-12-19 22:00:00+00:00, run_after=2025-12-22 22:00:00+00:00
+[2025-12-20T18:13:07.274+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/pipeline_dag.py took 0.124 seconds
+[2025-12-20T18:13:37.466+0000] {processor.py:161} INFO - Started process (PID=844) to work on /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T18:13:37.468+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/pipeline_dag.py for tasks to queue
+[2025-12-20T18:13:37.472+0000] {logging_mixin.py:188} INFO - [2025-12-20T18:13:37.471+0000] {dagbag.py:540} INFO - Filling up the DagBag from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T18:13:37.532+0000] {processor.py:840} INFO - DAG(s) 'fx_data_pipeline_only' retrieved from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T18:13:37.564+0000] {logging_mixin.py:188} INFO - [2025-12-20T18:13:37.564+0000] {dag.py:3096} INFO - Sync 1 DAGs
+[2025-12-20T18:13:37.590+0000] {logging_mixin.py:188} INFO - [2025-12-20T18:13:37.590+0000] {dag.py:3954} INFO - Setting next_dagrun for fx_data_pipeline_only to 2025-12-19 22:00:00+00:00, run_after=2025-12-22 22:00:00+00:00
+[2025-12-20T18:13:37.608+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/pipeline_dag.py took 0.152 seconds
+[2025-12-20T18:14:07.773+0000] {processor.py:161} INFO - Started process (PID=849) to work on /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T18:14:07.774+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/pipeline_dag.py for tasks to queue
+[2025-12-20T18:14:07.776+0000] {logging_mixin.py:188} INFO - [2025-12-20T18:14:07.776+0000] {dagbag.py:540} INFO - Filling up the DagBag from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T18:14:07.824+0000] {processor.py:840} INFO - DAG(s) 'fx_data_pipeline_only' retrieved from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T18:14:07.849+0000] {logging_mixin.py:188} INFO - [2025-12-20T18:14:07.848+0000] {dag.py:3096} INFO - Sync 1 DAGs
+[2025-12-20T18:14:07.870+0000] {logging_mixin.py:188} INFO - [2025-12-20T18:14:07.870+0000] {dag.py:3954} INFO - Setting next_dagrun for fx_data_pipeline_only to 2025-12-19 22:00:00+00:00, run_after=2025-12-22 22:00:00+00:00
+[2025-12-20T18:14:07.889+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/pipeline_dag.py took 0.121 seconds
+[2025-12-20T18:14:38.045+0000] {processor.py:161} INFO - Started process (PID=854) to work on /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T18:14:38.046+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/pipeline_dag.py for tasks to queue
+[2025-12-20T18:14:38.048+0000] {logging_mixin.py:188} INFO - [2025-12-20T18:14:38.047+0000] {dagbag.py:540} INFO - Filling up the DagBag from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T18:14:38.092+0000] {processor.py:840} INFO - DAG(s) 'fx_data_pipeline_only' retrieved from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T18:14:38.117+0000] {logging_mixin.py:188} INFO - [2025-12-20T18:14:38.117+0000] {dag.py:3096} INFO - Sync 1 DAGs
+[2025-12-20T18:14:38.140+0000] {logging_mixin.py:188} INFO - [2025-12-20T18:14:38.140+0000] {dag.py:3954} INFO - Setting next_dagrun for fx_data_pipeline_only to 2025-12-19 22:00:00+00:00, run_after=2025-12-22 22:00:00+00:00
+[2025-12-20T18:14:38.162+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/pipeline_dag.py took 0.122 seconds
+[2025-12-20T18:15:08.324+0000] {processor.py:161} INFO - Started process (PID=859) to work on /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T18:15:08.325+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/pipeline_dag.py for tasks to queue
+[2025-12-20T18:15:08.328+0000] {logging_mixin.py:188} INFO - [2025-12-20T18:15:08.327+0000] {dagbag.py:540} INFO - Filling up the DagBag from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T18:15:08.375+0000] {processor.py:840} INFO - DAG(s) 'fx_data_pipeline_only' retrieved from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T18:15:08.403+0000] {logging_mixin.py:188} INFO - [2025-12-20T18:15:08.402+0000] {dag.py:3096} INFO - Sync 1 DAGs
+[2025-12-20T18:15:08.425+0000] {logging_mixin.py:188} INFO - [2025-12-20T18:15:08.425+0000] {dag.py:3954} INFO - Setting next_dagrun for fx_data_pipeline_only to 2025-12-19 22:00:00+00:00, run_after=2025-12-22 22:00:00+00:00
+[2025-12-20T18:15:08.445+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/pipeline_dag.py took 0.126 seconds
+[2025-12-20T18:15:38.606+0000] {processor.py:161} INFO - Started process (PID=864) to work on /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T18:15:38.607+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/pipeline_dag.py for tasks to queue
+[2025-12-20T18:15:38.610+0000] {logging_mixin.py:188} INFO - [2025-12-20T18:15:38.609+0000] {dagbag.py:540} INFO - Filling up the DagBag from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T18:15:38.661+0000] {processor.py:840} INFO - DAG(s) 'fx_data_pipeline_only' retrieved from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T18:15:38.686+0000] {logging_mixin.py:188} INFO - [2025-12-20T18:15:38.686+0000] {dag.py:3096} INFO - Sync 1 DAGs
+[2025-12-20T18:15:38.710+0000] {logging_mixin.py:188} INFO - [2025-12-20T18:15:38.710+0000] {dag.py:3954} INFO - Setting next_dagrun for fx_data_pipeline_only to 2025-12-19 22:00:00+00:00, run_after=2025-12-22 22:00:00+00:00
+[2025-12-20T18:15:38.729+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/pipeline_dag.py took 0.129 seconds
+[2025-12-20T18:16:08.885+0000] {processor.py:161} INFO - Started process (PID=869) to work on /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T18:16:08.886+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/pipeline_dag.py for tasks to queue
+[2025-12-20T18:16:08.888+0000] {logging_mixin.py:188} INFO - [2025-12-20T18:16:08.888+0000] {dagbag.py:540} INFO - Filling up the DagBag from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T18:16:08.935+0000] {processor.py:840} INFO - DAG(s) 'fx_data_pipeline_only' retrieved from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T18:16:08.965+0000] {logging_mixin.py:188} INFO - [2025-12-20T18:16:08.964+0000] {dag.py:3096} INFO - Sync 1 DAGs
+[2025-12-20T18:16:08.991+0000] {logging_mixin.py:188} INFO - [2025-12-20T18:16:08.991+0000] {dag.py:3954} INFO - Setting next_dagrun for fx_data_pipeline_only to 2025-12-19 22:00:00+00:00, run_after=2025-12-22 22:00:00+00:00
+[2025-12-20T18:16:09.011+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/pipeline_dag.py took 0.131 seconds
+[2025-12-20T18:16:39.205+0000] {processor.py:161} INFO - Started process (PID=874) to work on /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T18:16:39.206+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/pipeline_dag.py for tasks to queue
+[2025-12-20T18:16:39.209+0000] {logging_mixin.py:188} INFO - [2025-12-20T18:16:39.208+0000] {dagbag.py:540} INFO - Filling up the DagBag from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T18:16:39.265+0000] {processor.py:840} INFO - DAG(s) 'fx_data_pipeline_only' retrieved from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T18:16:39.293+0000] {logging_mixin.py:188} INFO - [2025-12-20T18:16:39.293+0000] {dag.py:3096} INFO - Sync 1 DAGs
+[2025-12-20T18:16:39.322+0000] {logging_mixin.py:188} INFO - [2025-12-20T18:16:39.322+0000] {dag.py:3954} INFO - Setting next_dagrun for fx_data_pipeline_only to 2025-12-19 22:00:00+00:00, run_after=2025-12-22 22:00:00+00:00
+[2025-12-20T18:16:39.345+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/pipeline_dag.py took 0.147 seconds
