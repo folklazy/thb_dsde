@@ -1748,3 +1748,17 @@
 [2025-12-20T19:22:20.961+0000] {logging_mixin.py:188} INFO - [2025-12-20T19:22:20.961+0000] {dag.py:3096} INFO - Sync 1 DAGs
 [2025-12-20T19:22:20.983+0000] {logging_mixin.py:188} INFO - [2025-12-20T19:22:20.983+0000] {dag.py:3954} INFO - Setting next_dagrun for fx_data_pipeline_only to 2025-12-19 22:00:00+00:00, run_after=2025-12-22 22:00:00+00:00
 [2025-12-20T19:22:21.002+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/pipeline_dag.py took 0.116 seconds
+[2025-12-20T19:22:51.168+0000] {processor.py:161} INFO - Started process (PID=1529) to work on /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T19:22:51.169+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/pipeline_dag.py for tasks to queue
+[2025-12-20T19:22:51.171+0000] {logging_mixin.py:188} INFO - [2025-12-20T19:22:51.171+0000] {dagbag.py:540} INFO - Filling up the DagBag from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T19:22:51.217+0000] {processor.py:840} INFO - DAG(s) 'fx_data_pipeline_only' retrieved from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T19:22:51.244+0000] {logging_mixin.py:188} INFO - [2025-12-20T19:22:51.244+0000] {dag.py:3096} INFO - Sync 1 DAGs
+[2025-12-20T19:22:51.266+0000] {logging_mixin.py:188} INFO - [2025-12-20T19:22:51.266+0000] {dag.py:3954} INFO - Setting next_dagrun for fx_data_pipeline_only to 2025-12-19 22:00:00+00:00, run_after=2025-12-22 22:00:00+00:00
+[2025-12-20T19:22:51.286+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/pipeline_dag.py took 0.123 seconds
+[2025-12-20T19:23:21.473+0000] {processor.py:161} INFO - Started process (PID=1534) to work on /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T19:23:21.474+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/pipeline_dag.py for tasks to queue
+[2025-12-20T19:23:21.478+0000] {logging_mixin.py:188} INFO - [2025-12-20T19:23:21.477+0000] {dagbag.py:540} INFO - Filling up the DagBag from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T19:23:21.577+0000] {processor.py:840} INFO - DAG(s) 'fx_data_pipeline_only' retrieved from /opt/airflow/dags/pipeline_dag.py
+[2025-12-20T19:23:21.610+0000] {logging_mixin.py:188} INFO - [2025-12-20T19:23:21.610+0000] {dag.py:3096} INFO - Sync 1 DAGs
+[2025-12-20T19:23:21.637+0000] {logging_mixin.py:188} INFO - [2025-12-20T19:23:21.636+0000] {dag.py:3954} INFO - Setting next_dagrun for fx_data_pipeline_only to 2025-12-19 22:00:00+00:00, run_after=2025-12-22 22:00:00+00:00
+[2025-12-20T19:23:21.659+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/pipeline_dag.py took 0.193 seconds
