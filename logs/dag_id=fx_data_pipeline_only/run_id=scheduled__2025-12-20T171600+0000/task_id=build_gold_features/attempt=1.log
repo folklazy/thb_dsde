@@ -1,0 +1,23 @@
+[2025-12-20T17:19:35.867+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2025-12-20T17:19:35.902+0000] {taskinstance.py:2073} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: fx_data_pipeline_only.build_gold_features scheduled__2025-12-20T17:16:00+00:00 [queued]>
+[2025-12-20T17:19:35.913+0000] {taskinstance.py:2073} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: fx_data_pipeline_only.build_gold_features scheduled__2025-12-20T17:16:00+00:00 [queued]>
+[2025-12-20T17:19:35.913+0000] {taskinstance.py:2303} INFO - Starting attempt 1 of 2
+[2025-12-20T17:19:35.928+0000] {taskinstance.py:2327} INFO - Executing <Task(PythonOperator): build_gold_features> on 2025-12-20 17:16:00+00:00
+[2025-12-20T17:19:35.944+0000] {standard_task_runner.py:63} INFO - Started process 247 to run task
+[2025-12-20T17:19:35.946+0000] {standard_task_runner.py:90} INFO - Running: ['***', 'tasks', 'run', 'fx_data_pipeline_only', 'build_gold_features', 'scheduled__2025-12-20T17:16:00+00:00', '--job-id', '23', '--raw', '--subdir', 'DAGS_FOLDER/pipeline_dag.py', '--cfg-path', '/tmp/tmpfrycwbfb']
+[2025-12-20T17:19:35.949+0000] {standard_task_runner.py:91} INFO - Job 23: Subtask build_gold_features
+[2025-12-20T17:19:36.013+0000] {task_command.py:426} INFO - Running <TaskInstance: fx_data_pipeline_only.build_gold_features scheduled__2025-12-20T17:16:00+00:00 [running]> on host 1b65e3e6671b
+[2025-12-20T17:19:36.098+0000] {taskinstance.py:2644} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='folk' AIRFLOW_CTX_DAG_ID='fx_data_pipeline_only' AIRFLOW_CTX_TASK_ID='build_gold_features' AIRFLOW_CTX_EXECUTION_DATE='2025-12-20T17:16:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2025-12-20T17:16:00+00:00'
+[2025-12-20T17:19:36.100+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2025-12-20T17:19:36.116+0000] {logging_mixin.py:188} INFO - 🧠 [Gold] Starting Feature Engineering on BigQuery...
+[2025-12-20T17:19:38.003+0000] {logging_mixin.py:188} INFO -    -> Uploading 2550 rows to data_warehouse.fx_gold_model_features...
+[2025-12-20T17:19:41.428+0000] {logging_mixin.py:188} WARNING -   0%|          | 0/1 [00:00<?, ?it/s]
+[2025-12-20T17:19:41.428+0000] {gbq.py:515} INFO - 2550 out of 2550 rows loaded.
+[2025-12-20T17:19:41.429+0000] {logging_mixin.py:188} WARNING - 100%|##########| 1/1 [00:00<00:00, 2343.19it/s]
+[2025-12-20T17:19:41.429+0000] {logging_mixin.py:188} INFO - ✅ [Gold] Features Saved to BigQuery Success!
+[2025-12-20T17:19:41.429+0000] {python.py:237} INFO - Done. Returned value was: None
+[2025-12-20T17:19:41.432+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2025-12-20T17:19:41.439+0000] {taskinstance.py:1205} INFO - Marking task as SUCCESS. dag_id=fx_data_pipeline_only, task_id=build_gold_features, execution_date=20251220T171600, start_date=20251220T171935, end_date=20251220T171941
+[2025-12-20T17:19:41.494+0000] {local_task_job_runner.py:240} INFO - Task exited with return code 0
+[2025-12-20T17:19:41.508+0000] {taskinstance.py:3482} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2025-12-20T17:19:41.510+0000] {local_task_job_runner.py:222} INFO - ::endgroup::
