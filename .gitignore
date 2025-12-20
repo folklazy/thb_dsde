@@ -2,4 +2,4 @@ venv/
 checkpoints/
 lightning_logs/
 .env
-serene-bongo-479402-h4-8a38b72deeb2.json/
+gcp_key.json/
