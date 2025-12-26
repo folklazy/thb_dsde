@@ -1,116 +1,118 @@
-# DsDe_thb_usd: THB/USD Exchange Rate Forecasting
+# 💰 DsDe_thb_usd: AI-Powered FX Forecasting Pipeline
 
-This project is an end-to-end Data Engineering and Data Science solution for forecasting the THB/USD exchange rate. It utilizes **Apache Airflow** for orchestrating the ETL pipeline and employs advanced machine learning models including **LSTM**, **Temporal Fusion Transformer (TFT)**, and **XGBoost** for time-series forecasting.
+![Python](https://img.shields.io/badge/Python-3.9+-blue.svg)
+![Airflow](https://img.shields.io/badge/Airflow-2.9-orange.svg)
+![PyTorch](https://img.shields.io/badge/PyTorch-Forecasting-red.svg)
+![Docker](https://img.shields.io/badge/Docker-Containerized-blue)
+![GCP](https://img.shields.io/badge/GCP-BigQuery-green)
+
+An end-to-end **Data Engineering & Data Science** project for forecasting the **THB/USD** exchange rate. This system orchestrates a complete ETL pipeline, trains advanced AI models (TFT), and visualizes predictions via a live dashboard.
+
+---
 
 ## 🚀 Key Features
 
-*   **Automated ETL Pipeline**: Orchestrated by Airflow to ingest, clean, and feature-engineer data.
-*   **Data Lakehouse Architecture**:
-    *   **Bronze**: Raw data ingestion.
-    *   **Silver**: Cleaned and processed data.
-    *   **Gold**: Feature-rich data ready for modeling.
-*   **Advanced Forecasting Models**:
-    *   Long Short-Term Memory (LSTM)
-    *   Temporal Fusion Transformer (TFT)
-    *   XGBoost
-*   **Containerized Environment**: Fully Dockerized setup for easy deployment and reproducibility.
-*   **Cloud Integration**: Ready for Google Cloud Platform (BigQuery/Storage) integration.
+*   **⚡ Automated ETL Pipeline**: Managed by **Apache Airflow** on a daily schedule.
+*   **🏗 Data Lakehouse Architecture on BigQuery**:
+    *   **🥉 Bronze**: Raw daily ingestion from external APIs.
+    *   **🥈 Silver**: Cleaned, deduplicated, and validated data.
+    *   **🥇 Gold**: Feature-rich analytic table for AI models.
+*   **🤖 Advanced AI Models**:
+    *   **Temporal Fusion Transformer (TFT)**: State-of-the-art deep learning for time-series forecasting.
+    *   **Walk-Forward Validation**: Robust backtesting strategy to prevent overfitting.
+*   **📊 Interactive Dashboard**: Built with **Streamlit** to monitor FX trends and AI predictions.
+*   **🐳 Fully Containerized**: Seamless deployment with Docker Compose.
+
+---
 
 ## 🛠 Tech Stack
 
-*   **Orchestration**: Apache Airflow 2.9.0
-*   **Containerization**: Docker, Docker Compose
-*   **Database**: PostgreSQL (for Airflow metadata)
-*   **Languages**: Python 3.9+
-*   **ML Libraries**: PyTorch, PyTorch Forecasting, PyTorch Lightning, XGBoost, Scikit-learn
-*   **Data Libraries**: Pandas, Numpy, SQLAlchemy, YFinance
+| Component | Technology |
+| :--- | :--- |
+| **Orchestration** | Apache Airflow 2.9 |
+| **Data Warehouse** | Google BigQuery |
+| **Model Training** | PyTorch Forecasting (TFT), PyTorch Lightning |
+| **Dashboard** | Streamlit |
+| **Containerization** | Docker, Docker Compose |
+| **Language** | Python 3.9+ |
+
+---
 
 ## 📂 Directory Structure
 
 ```text
 DsDe_thb_usd/
 ├── dags/                   # Airflow DAGs
-│   └── pipeline_dag.py     # Main ETL pipeline definition
-├── src/                    # Source code
-│   ├── de/                 # Data Engineering modules
-│   │   ├── raw_data.py     # Bronze layer: Data ingestion
-│   │   ├── cleaning_data.py# Silver layer: Data cleaning
-│   │   └── date.py         # Calendar dimension generation
-│   └── ds/                 # Data Science modules
-│       ├── feature_data.py # Gold layer: Feature engineering
-│       └── models/         # Model training scripts
-│           ├── train_lstm.py
-│           ├── train_tft.py
-│           └── train_xgboost.py
-├── data/                   # Local data storage (mounted to containers)
-├── logs/                   # Airflow logs
-├── Dockerfile              # Custom Airflow image definition
-├── docker-compose.yaml     # Service orchestration
-└── requirements.txt        # Python dependencies
+│   └── pipeline_dag.py     # Main ETL & AI Pipeline Definition
+├── src/                    # Application Source Code
+│   ├── de/                 # Data Engineering (ETL)
+│   │   ├── raw_data.py     # Bronze Layer (Ingestion)
+│   │   ├── cleaning_data.py# Silver Layer (Cleaning)
+│   │   └── date.py         # Date Dimension
+│   ├── ds/                 # Data Science (AI)
+│   │   ├── feature_data.py # Gold Layer (Feature Eng.)
+│   │   └── models/         # Model Training Scripts
+│   │       └── train_tft.py# Main TFT Model Script
+├── dashboard/              # Streamlit Dashboard
+│   └── app.py              # Dashboard Application
+├── docker-compose.yaml     # Container Orchestration
+├── Dockerfile              # Custom Airflow Image
+└── requirements.txt        # Python Dependencies
 ```
+
+---
 
 ## ⚡ Getting Started
 
-### Prerequisites
+### 1. Prerequisites
+*   **Docker** & **Docker Compose** installed.
+*   **Google Cloud Platform (GCP)** Service Account Key (`gcp_key.json`) with access to BigQuery.
 
-*   **Docker** and **Docker Compose** installed on your machine.
-*   **Git** for version control.
-
-### Installation & Setup
-
-1.  **Clone the repository:**
-    ```bash
-    git clone <repository_url>
-    cd DsDe_thb_usd
-    ```
-
-2.  **Environment Setup:**
-    Ensure you have your Google Cloud credentials (`gcp_key.json`) placed in the root directory if you are using GCP features.
-    *(Note: The `docker-compose.yaml` expects `gcp_key.json` to exist.)*
-
-3.  **Build and Start Services:**
-    Run the following command to build the image and start Airflow services:
-    ```bash
-    docker-compose up -d --build
-    ```
-    This will spin up:
-    *   `postgres`: Metadata database.
-    *   `airflow-webserver`: The Airflow UI (port 8080).
-    *   `airflow-scheduler`: Task scheduler.
-
-4.  **Access Airflow:**
-    Open your browser and navigate to `http://localhost:8080`.
-    *   **Username**: `admin` (default per Airflow image) or check `docker-compose.yaml` for specific user creation if customized (default in this compose uses `airflow` user for internal ops, web login might probably be `airflow` / `airflow` or `admin`/`admin`).
-    *   *Tip: If no login is created, you may need to run `docker-compose exec airflow-webserver airflow users create ...`*
-
-## 🏃 Usage
-
-### Running the Pipeline
-1.  Go to the Airflow UI (`localhost:8080`).
-2.  Enable the DAG named `fx_data_pipeline_only`.
-3.  Trigger the DAG manually or wait for the scheduled run (configured for 04:00 AM BKK time on weekdays).
-    *   **Workflow**: `ingest_raw_data` & `load_calendar_dim` -> `clean_silver_data` -> `build_gold_features`.
-
-### Training Models
-Model training is currently set up as standalone scripts located in `src/ds/models/`. You can run them inside the Airflow container or a local environment with dependencies installed.
-
-**Running inside container (Recommended):**
+### 2. Installation
+Clone the repository and place your GCP key in the root directory:
 ```bash
-docker-compose exec airflow-scheduler python /opt/airflow/plugins/src/ds/models/train_lstm.py
-# OR
-docker-compose exec airflow-scheduler python /opt/airflow/plugins/src/ds/models/train_xgboost.py
-# OR
-docker-compose exec airflow-scheduler python /opt/airflow/plugins/src/ds/models/train_tft.py
+git clone <repository_url>
+cd DsDe_thb_usd
+# Copy your GCP Service Account Key
+cp /path/to/your/key.json ./gcp_key.json
 ```
 
-## 🤝 Contributing
+### 3. Start Services
+Run the following command to build and start the entire stack:
+```bash
+docker-compose up -d --build
+```
 
-1.  Fork the project.
-2.  Create your feature branch (`git checkout -b feature/AmazingFeature`).
-3.  Commit your changes (`git commit -m 'Add some AmazingFeature'`).
-4.  Push to the branch (`git push origin feature/AmazingFeature`).
-5.  Open a Pull Request.
+### 4. Access Interfaces
+*   **🌀 Airflow UI**: [http://localhost:8080](http://localhost:8080)
+    *   *User/Pass*: `airflow` / `airflow` (or check logs if different)
+*   **📊 Streamlit Dashboard**: [http://localhost:8501](http://localhost:8501)
+
+---
+
+## 🔄 Automated Pipeline Workflow
+
+The pipeline runs automatically (**Mon-Fri at 04:00 UTC**) or can be triggered manually.
+
+1.  **`ingest_raw_data`**: Fetches FX rates, Oil prices, Bond yields, etc. -> **BigQuery Bronze**
+2.  **`clean_silver_data`**: Cleans missing values, handles outliers. -> **BigQuery Silver**
+3.  **`build_gold_features`**: Generates technical indicators (RSI, MACD) and lags. -> **BigQuery Gold**
+4.  **`train_and_predict_model`**:
+    *   Loads Gold data.
+    *   Trains **TFT Model** with Walk-Forward Validation.
+    *   Predicts **Next Day's Rate**.
+    *   Uploads forecast to **BigQuery**.
+
+---
+
+## 📈 Dashboard
+
+The Streamlit dashboard (`localhost:8501`) provides:
+*   **Latest Exchange Rate**: Real-time visualization.
+*   **AI Prediction**: What the model predicts for tomorrow.
+*   **Historical Trends**: Interactive charts of FX rates and improved AI confidence.
+
+---
 
 ## 📝 License
-
 [MIT](https://choosealicense.com/licenses/mit/)

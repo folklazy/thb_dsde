@@ -54,3 +54,15 @@ services:
       - ./gcp_key.json:/opt/airflow/gcp_key.json
     depends_on:
       - postgres
+
+  dashboard:
+    image: python:3.9-slim
+    working_dir: /app
+    ports:
+      - "8501:8501"  # Port มาตรฐานของ Streamlit
+    environment:
+      - GOOGLE_APPLICATION_CREDENTIALS=/app/gcp_key.json
+    volumes:
+      - ./dashboard:/app
+      - ./gcp_key.json:/app/gcp_key.json
+    command: bash -c "pip install streamlit pandas pandas-gbq plotly google-cloud-bigquery && streamlit run app.py"

@@ -1,5 +1,6 @@
 from airflow import DAG
 from airflow.operators.python import PythonOperator
+from airflow.operators.bash import BashOperator # [เพิ่ม] สำหรับรัน script train
 from airflow.utils.dates import days_ago
 from datetime import timedelta
 import sys
@@ -9,7 +10,6 @@ import os
 sys.path.append('/opt/airflow/plugins')
 
 # Import ฟังก์ชันจากไฟล์ที่เราเขียนไว้
-# (ตรวจสอบให้แน่ใจว่าชื่อไฟล์และฟังก์ชันตรงกัน)
 from src.de.raw_data import load_raw_data          # Task 1: Bronze
 from src.de.date import load_calendar              # Task 1.1: Calendar Dim
 from src.de.cleaning_data import run_cleaning      # Task 2: Silver
@@ -26,13 +26,13 @@ default_args = {
 
 # สร้าง DAG
 with DAG(
-    'fx_data_pipeline_only',            # เปลี่ยนชื่อ DAG ให้สื่อความหมาย
+    'fx_data_pipeline_only',            
     default_args=default_args,
-    description='ETL Pipeline: Bronze -> Silver -> Gold (No Training)',
-    schedule_interval='0 22 * * 1-5',   # รันทุกวันทำการ เวลา 04:00 น. (ไทย)
+    description='ETL Pipeline: Bronze -> Silver -> Gold -> AI Training & Prediction',
+    schedule_interval='0 22 * * 1-5',   # รันทุกวันทำการ
     start_date=days_ago(1),
     catchup=False,
-    tags=['fx', 'etl', 'data-engineering'],
+    tags=['fx', 'etl', 'data-engineering', 'ai-prediction'],
 ) as dag:
 
     # --- Task 1: Ingest Raw Data (Bronze) ---
@@ -42,7 +42,6 @@ with DAG(
     )
 
     # --- Task 1.1: Create Calendar (Dim) ---
-    # (รันคู่ขนานไปกับ Ingest ได้เลย เพราะไม่เกี่ยวข้องกัน)
     t1_calendar = PythonOperator(
         task_id='load_calendar_dim',
         python_callable=load_calendar
@@ -60,11 +59,23 @@ with DAG(
         python_callable=build_feature_data
     )
 
+    # --- Task 4: AI Training ---
+    t4_train_predict = BashOperator(
+        task_id='train_and_predict_model',
+        # [THE REAL PRO FIX] 
+        # เรา export ตัวแปรใส่เข้าไปในคำสั่งเลย เพื่อความชัวร์ 1,000%
+        # ไม่ว่า environment จะถูก reset หรือไม่ บรรทัดนี้จะกู้มันกลับมา
+        bash_command="""
+            export PYTHONPATH=$PYTHONPATH:/opt/airflow/plugins && 
+            export GOOGLE_APPLICATION_CREDENTIALS=/opt/airflow/gcp_key.json && 
+            python /opt/airflow/plugins/src/ds/models/train_tft.py
+        """
+    )
+
     # --- กำหนดลำดับการทำงาน (Dependencies) ---
+    # 1. Ingest & Calendar เสร็จก่อน
+    # 2. ทำ Clean
+    # 3. ทำ Feature
+    # 4. สุดท้ายทำการ Train Model และทำนายผล
     
-    # 1. รัน Ingest และ Calendar พร้อมกัน (หรือก่อนหลังก็ได้ แต่ต้องเสร็จก่อน Clean)
-    #    Ingest --> Clean
-    #    Calendar -> Clean (เพราะ Silver อาจจะยังไม่ใช้ Calendar แต่ Gold ต้องใช้)
-    #    แต่เพื่อให้ชัวร์ว่าข้อมูลพร้อมที่สุด เราจะให้ทั้งคู่เสร็จก่อนเริ่ม Process ถัดไป
-    
-    [t1_ingest, t1_calendar] >> t2_clean >> t3_features
+    [t1_ingest, t1_calendar] >> t2_clean >> t3_features >> t4_train_predict

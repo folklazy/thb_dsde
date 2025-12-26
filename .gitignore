@@ -1,5 +1,32 @@
+# Virtual Environment
 venv/
+env/
+
+# Python Cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Models & Logs
 checkpoints/
 lightning_logs/
+logs/
+*.log
+
+# Environment & Secrets (Crucial!)
 .env
+*.json
+!package.json
+!tsconfig.json
+# Allow example configs if any, but ignore actual keys
 gcp_key.json
+**/gcp_key.json
+service_account.json
+
+# Local Data
+data/
+data_lake/
+
+# OS Files
+.DS_Store
+Thumbs.db
