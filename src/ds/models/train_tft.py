@@ -6,7 +6,7 @@ from lightning.pytorch.callbacks import EarlyStopping
 from pytorch_forecasting import TimeSeriesDataSet, TemporalFusionTransformer, QuantileLoss
 from pytorch_forecasting.data import GroupNormalizer
 from pytorch_forecasting.data.encoders import NaNLabelEncoder
-from sklearn.metrics import mean_absolute_error
+from sklearn.metrics import mean_absolute_error, mean_squared_error, mean_absolute_percentage_error, r2_score
 from sklearn.model_selection import TimeSeriesSplit
 import matplotlib.pyplot as plt
 import warnings
@@ -22,15 +22,22 @@ from src.de.utils.gcp_connector import PROJECT_ID, DATASET_ID
 
 warnings.filterwarnings("ignore")
 
+# --- 🎯 REPRODUCIBILITY ---
+pl.seed_everything(42)
+
 # --- 🔑 AUTHENTICATION (The Explicit Fix) ---
 KEY_PATH = '/opt/airflow/gcp_key.json' 
 print(f"🔑 Loading credentials from: {KEY_PATH}")
 
 if os.path.exists(KEY_PATH):
     credentials = service_account.Credentials.from_service_account_file(KEY_PATH)
+elif os.path.exists('gcp_key.json'):
+    # Fallback for Local Run
+    print(f"🏠 Found local key: gcp_key.json")
+    credentials = service_account.Credentials.from_service_account_file('gcp_key.json')
 else:
     # Fallback (เผื่อรันในเครื่องตัวเองที่ setup gcloud แล้ว)
-    print(f"⚠️ Key not found at {KEY_PATH}, using default auth")
+    print(f"⚠️ Key not found at {KEY_PATH} or ./gcp_key.json, using default auth")
     credentials = None
 
 # --- Config ---
@@ -79,6 +86,7 @@ def train():
     time_indices.sort()
     
     best_epochs = []
+    fold_metrics = []
     print(f"🚀 Starting Walk-Forward Validation ({n_splits} Splits)...")
 
     for fold, (train_idx, test_idx) in enumerate(tscv.split(time_indices)):
@@ -118,17 +126,71 @@ def train():
 
         trainer = pl.Trainer(
             max_epochs=EPOCHS,
-            accelerator="cpu", devices=1,
+            accelerator="auto", # ✅ Auto-detect GPU/CPU
+            devices=1,
             enable_model_summary=False,
             gradient_clip_val=0.1, logger=False,
             callbacks=[EarlyStopping(monitor="val_loss", patience=5)]
         )
         trainer.fit(tft, train_dataloaders=train_dl, val_dataloaders=val_dl)
+        
+        # --- Evaluate Best Model for this Fold ---
         best_epochs.append(trainer.current_epoch)
-        print(f"   ✅ Fold {fold+1} Done. Best Epoch: {trainer.current_epoch}")
+        
+        results = trainer.model.predict(val_dl, return_y=True)
+        
+        # Robust Unpacking (Handle NamedTuple vs Tuple)
+        if hasattr(results, 'output') and hasattr(results, 'y'):
+            predictions = results.output
+            actuals = results.y
+        elif isinstance(results, (tuple, list)):
+            predictions = results[0]
+            actuals = results[-1]
+        else:
+             predictions = results
+             actuals = torch.zeros_like(predictions)
+
+        # Handle nested tuple in actuals
+        if isinstance(actuals, (tuple, list)):
+            actuals = actuals[0]
+
+        # Convert to Numpy (with CUDA support)
+        # Note: predict() often returns denormalized values by default.
+        
+        actuals_np = actuals.cpu().numpy().flatten()
+        preds_np = predictions.cpu().numpy().flatten()
+        
+        mae = mean_absolute_error(actuals_np, preds_np)
+        rmse = np.sqrt(mean_squared_error(actuals_np, preds_np))
+        mape = mean_absolute_percentage_error(actuals_np, preds_np)
+        r2 = r2_score(actuals_np, preds_np)
+        da = np.mean(np.sign(actuals_np) == np.sign(preds_np))
+        
+        fold_metrics.append({'mae': mae, 'rmse': rmse, 'mape': mape, 'r2': r2})
+
+        print(f"   📊 [Fold {fold+1}] Best Epoch: {trainer.current_epoch}")
+        print(f"      ├── MAE : {mae:.4f}")
+        print(f"      ├── RMSE: {rmse:.4f}")
+        print(f"      ├── MAPE: {mape:.2%}")
+        print(f"      └── R²  : {r2:.4f}")
+        print("-" * 60)
 
     avg_best_epoch = int(np.mean(best_epochs))
-    print(f"� Avg Best Epoch: {avg_best_epoch}")
+    
+    # --- Summary Performance ---
+    avg_mae = np.mean([m['mae'] for m in fold_metrics])
+    avg_rmse = np.mean([m['rmse'] for m in fold_metrics])
+    avg_mape = np.mean([m['mape'] for m in fold_metrics])
+    avg_r2 = np.mean([m['r2'] for m in fold_metrics])
+
+    print("\n🏆 Cross-Validation Performance Summary:")
+    print("=" * 45)
+    print(f"  🔹 Avg MAE : {avg_mae:.4f}")
+    print(f"  🔹 Avg RMSE: {avg_rmse:.4f}")
+    print(f"  🔹 Avg MAPE: {avg_mape:.2%}")
+    print(f"  🔹 Avg R²  : {avg_r2:.4f}")
+    print(f"  🔹 Est. Epochs: {avg_best_epoch}")
+    print("=" * 45)
 
     # --- 4. Final Training (All Data) ---
     print(f"\n📦 Training Final Model on ALL DATA (Epochs={avg_best_epoch})...")
@@ -163,7 +225,8 @@ def train():
     
     final_trainer = pl.Trainer(
         max_epochs=avg_best_epoch,
-        accelerator="cpu", devices=1,
+        accelerator="auto", # ✅ Auto-detect
+        devices=1,
         enable_model_summary=True,
         gradient_clip_val=0.1, logger=False
     )
@@ -174,21 +237,22 @@ def train():
     print("\n🔮 Generating Forecast for Tomorrow...")
     
     # Predict วันถัดไป
-    # [FIX] Use DataFrame tail instead of .filter() to avoid KeyError
     last_time_idx = df['time_idx'].max()
-    # ดึงข้อมูลย้อนหลังให้พอสำหรับ Encoder (+เผื่อ buffer นิดหน่อย)
     encoder_data = df[df['time_idx'] > (last_time_idx - MAX_ENCODER_LENGTH * 2)]
     
-    # Predict จาก DataFrame โดยตรง
-    raw_prediction = final_tft.predict(encoder_data, mode="raw", return_x=True)
+    # [FIX] Use mode="prediction" to get denormalized values automatically
+    # return_x=True is not compatible with mode="prediction" in some versions, 
+    # but we just need the value here.
+    prediction_result = final_tft.predict(encoder_data, mode="prediction", return_x=False)
     
-    # เอา Prediction ตัวสุดท้าย (ล่าสุด)
-    predicted_diff = raw_prediction.output.prediction[-1, 0, 3].item()
+    # Prediction result is usually a tensor of shape [batch, prediction_length]
+    # We take the last one (latest data)
+    predicted_diff = prediction_result[-1].item()
     
     last_price = df['thb_usd'].iloc[-1]
     predicted_price = last_price + predicted_diff
     
-    print(f"💰 Last: {last_price:.2f} | 🤖 Predict: {predicted_price:.2f}")
+    print(f"💰 Last: {last_price:.2f} | 🤖 Predict (Diff): {predicted_diff:.4f} | 🏁 Final Price: {predicted_price:.2f}")
 
     next_date = df['record_date'].max() + timedelta(days=1)
     
