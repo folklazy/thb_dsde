@@ -42,10 +42,11 @@ An end-to-end **Data Engineering & Data Science** project for forecasting the **
 
 ```mermaid
 flowchart LR
-    subgraph Sources["📡 Data Sources"]
-        API1[Yahoo Finance]
-        API2[FRED API]
-        API3[BOT API]
+    subgraph Sources["📡 Yahoo Finance API"]
+        T1["THB/USD"]
+        T2["Gold & Oil"]
+        T3["DXY & Bonds"]
+        T4["S&P500 & SET"]
     end
 
     subgraph Airflow["⚡ Apache Airflow"]
@@ -68,9 +69,10 @@ flowchart LR
         BQ_Pred[(fx_predictions)]
     end
 
-    API1 --> DAG
-    API2 --> DAG
-    API3 --> DAG
+    T1 --> DAG
+    T2 --> DAG
+    T3 --> DAG
+    T4 --> DAG
     DAG --> Bronze --> Silver --> Gold
     Gold --> TFT --> Predict
     Predict --> BQ_Pred --> Dashboard
