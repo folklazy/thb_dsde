@@ -6,7 +6,7 @@ from lightning.pytorch.callbacks import EarlyStopping
 from pytorch_forecasting import TimeSeriesDataSet, TemporalFusionTransformer, QuantileLoss
 from pytorch_forecasting.data import GroupNormalizer
 from pytorch_forecasting.data.encoders import NaNLabelEncoder
-from sklearn.metrics import mean_absolute_error, mean_squared_error, mean_absolute_percentage_error, r2_score
+from sklearn.metrics import mean_absolute_error, mean_squared_error
 from sklearn.model_selection import TimeSeriesSplit
 import matplotlib.pyplot as plt
 import warnings
@@ -61,6 +61,25 @@ def load_gold_data_from_bq():
         print(f"❌ Error loading BigQuery data: {e}")
         raise e
 
+# --- 📊 CUSTOM METRICS ---
+def calculate_mase(actual, predicted, training_series):
+    """Mean Absolute Scaled Error - เทียบกับ Naive Forecast"""
+    mae_model = np.mean(np.abs(actual - predicted))
+    # Naive forecast error (ใช้ค่าก่อนหน้า 1 step)
+    naive_errors = np.abs(training_series[1:] - training_series[:-1])
+    mae_naive = np.mean(naive_errors)
+    return mae_model / (mae_naive + 1e-8)
+
+def calculate_profit_factor(actual_diff, predicted_diff):
+    """Profit Factor - วัดผลกำไรถ้าเทรดตามโมเดล"""
+    # ผลตอบแทนจากการเทรดตามสัญญาณโมเดล
+    returns = np.sign(predicted_diff) * actual_diff
+    gross_profit = returns[returns > 0].sum()
+    gross_loss = abs(returns[returns < 0].sum())
+    profit_factor = gross_profit / (gross_loss + 1e-8)
+    total_return = returns.sum()
+    return profit_factor, total_return
+
 def train():
     # 1. Load Data
     df = load_gold_data_from_bq()
@@ -79,23 +98,48 @@ def train():
     cat_cols = ['is_holiday_th'] if 'is_holiday_th' in df.columns else []
     for c in cat_cols: df[c] = df[c].astype(str)
 
-    # --- 3. Walk-Forward Validation (หา Best Epoch) ---
-    n_splits = 3
-    tscv = TimeSeriesSplit(n_splits=n_splits)
-    time_indices = df['time_idx'].unique()
-    time_indices.sort()
+    # --- 3. Walk-Forward Validation (Row-Based) ---
+    # ✅ ใช้ row index แทน time_idx เพื่อให้แบ่งตาม trading days จริง
+    n_splits = 2
+    VAL_SIZE = 60  # ✅ 60 trading days (ไม่ใช่ calendar days)
+    MIN_TRAIN_SIZE = 300  # ต้องมีอย่างน้อย 300 rows สำหรับ training
     
     best_epochs = []
     fold_metrics = []
-    print(f"🚀 Starting Walk-Forward Validation ({n_splits} Splits)...")
+    
+    # คำนวณ fold boundaries ด้วยตัวเอง (Row-based)
+    total_rows = len(df)
+    fold_size = total_rows // (n_splits + 1)  # แบ่งเป็น n_splits+1 ส่วน
+    
+    print(f"🚀 Starting Walk-Forward Validation ({n_splits} Splits, Val Size={VAL_SIZE} trading days)...")
+    print(f"   Total data: {total_rows} rows, fold_size: {fold_size}")
 
-    for fold, (train_idx, test_idx) in enumerate(tscv.split(time_indices)):
-        train_times = time_indices[train_idx]
-        training_cutoff = train_times.max()
+    for fold in range(n_splits):
+        # คำนวณ indices สำหรับ fold นี้
+        train_end = (fold + 1) * fold_size
+        val_end = train_end + VAL_SIZE
         
-        # Create Dataset for this Fold
+        # ตรวจสอบว่า val_end ไม่เกินข้อมูลทั้งหมด
+        if val_end > total_rows:
+            val_end = total_rows
+        
+        # Training data - จบที่ train_end
+        train_data = df.iloc[:train_end].copy()
+        
+        # Validation data: encoder history (จากท้าย training) + validation period (หลัง training)
+        # ✅ โครงสร้างที่ถูก: |--- TRAIN ---|--- VAL ---|
+        #                      ↑ encoder
+        encoder_start_idx = max(0, train_end - MAX_ENCODER_LENGTH)
+        val_data_with_encoder = df.iloc[encoder_start_idx:val_end].copy()
+        
+        print(f"   📁 [Fold {fold+1}] Train: 0-{train_end} ({len(train_data)} rows) | Val: {train_end}-{val_end} | Enc start: {encoder_start_idx}")
+        
+        if len(train_data) < MIN_TRAIN_SIZE:
+            print(f"   ⚠️ [Fold {fold+1}] Skipped - Train data too small ({len(train_data)} < {MIN_TRAIN_SIZE})")
+            continue
+        
         training = TimeSeriesDataSet(
-            df[lambda x: x.time_idx <= training_cutoff],
+            train_data,
             time_idx="time_idx",
             target="target_diff",
             group_ids=["group_id"],
@@ -103,7 +147,7 @@ def train():
             max_encoder_length=MAX_ENCODER_LENGTH,
             min_prediction_length=1,
             max_prediction_length=MAX_PREDICTION_LENGTH,
-            allow_missing_timesteps=True, # ✅ ใส่แล้ว
+            allow_missing_timesteps=True,
             time_varying_unknown_reals=["target_diff"] + feature_cols,
             time_varying_known_categoricals=cat_cols,
             categorical_encoders={c: NaNLabelEncoder(add_nan=True) for c in cat_cols},
@@ -113,9 +157,13 @@ def train():
             add_encoder_length=True,
         )
         
-        validation = TimeSeriesDataSet.from_dataset(training, df, predict=True, stop_randomization=True)
+        # ✅ สร้าง validation set - predict=False สำหรับ validation (ต้องมี y เพื่อเทียบผล)
+        validation = TimeSeriesDataSet.from_dataset(training, val_data_with_encoder, predict=False, stop_randomization=True)
         train_dl = training.to_dataloader(train=True, batch_size=BATCH_SIZE, num_workers=0)
-        val_dl = validation.to_dataloader(train=False, batch_size=BATCH_SIZE*10, num_workers=0)
+        val_dl = validation.to_dataloader(train=False, batch_size=BATCH_SIZE, num_workers=0)
+        
+        val_samples = len(val_dl.dataset) if hasattr(val_dl, 'dataset') else 'N/A'
+        print(f"   ✅ [Fold {fold+1}] Val samples: {val_samples}")
 
         tft = TemporalFusionTransformer.from_dataset(
             training,
@@ -160,37 +208,54 @@ def train():
         actuals_np = actuals.cpu().numpy().flatten()
         preds_np = predictions.cpu().numpy().flatten()
         
+        # คำนวณ Metrics
         mae = mean_absolute_error(actuals_np, preds_np)
         rmse = np.sqrt(mean_squared_error(actuals_np, preds_np))
-        mape = mean_absolute_percentage_error(actuals_np, preds_np)
-        r2 = r2_score(actuals_np, preds_np)
-        da = np.mean(np.sign(actuals_np) == np.sign(preds_np))
+        da = np.mean(np.sign(actuals_np) == np.sign(preds_np))  # Direction Accuracy
         
-        fold_metrics.append({'mae': mae, 'rmse': rmse, 'mape': mape, 'r2': r2})
+        # MASE - ใช้ training data ทั้งหมดถึง train_end
+        mase_base = df.iloc[:train_end]['target_diff'].values
+        mase = calculate_mase(actuals_np, preds_np, mase_base)
+        
+        # Profit Factor
+        pf, total_ret = calculate_profit_factor(actuals_np, preds_np)
+        
+        fold_metrics.append({'mae': mae, 'rmse': rmse, 'da': da, 'mase': mase, 'pf': pf})
 
         print(f"   📊 [Fold {fold+1}] Best Epoch: {trainer.current_epoch}")
-        print(f"      ├── MAE : {mae:.4f}")
-        print(f"      ├── RMSE: {rmse:.4f}")
-        print(f"      ├── MAPE: {mape:.2%}")
-        print(f"      └── R²  : {r2:.4f}")
+        print(f"      ├── MAE          : {mae:.4f}")
+        print(f"      ├── RMSE         : {rmse:.4f}")
+        print(f"      ├── Direction Acc: {da:.2%}")
+        print(f"      ├── MASE         : {mase:.4f} {'✅' if mase < 1 else '⚠️'}")
+        print(f"      └── Profit Factor: {pf:.2f} {'✅' if pf > 1 else '⚠️'}")
         print("-" * 60)
 
-    avg_best_epoch = int(np.mean(best_epochs))
+    # ✅ Handle case when no folds completed
+    if len(best_epochs) == 0:
+        print("\n⚠️ No folds completed. Using default epochs.")
+        avg_best_epoch = 15  # Default fallback
+    else:
+        avg_best_epoch = int(np.mean(best_epochs))
     
     # --- Summary Performance ---
-    avg_mae = np.mean([m['mae'] for m in fold_metrics])
-    avg_rmse = np.mean([m['rmse'] for m in fold_metrics])
-    avg_mape = np.mean([m['mape'] for m in fold_metrics])
-    avg_r2 = np.mean([m['r2'] for m in fold_metrics])
+    if len(fold_metrics) > 0:
+        avg_mae = np.mean([m['mae'] for m in fold_metrics])
+        avg_rmse = np.mean([m['rmse'] for m in fold_metrics])
+        avg_da = np.mean([m['da'] for m in fold_metrics])
+        avg_mase = np.mean([m['mase'] for m in fold_metrics])
+        avg_pf = np.mean([m['pf'] for m in fold_metrics])
 
-    print("\n🏆 Cross-Validation Performance Summary:")
-    print("=" * 45)
-    print(f"  🔹 Avg MAE : {avg_mae:.4f}")
-    print(f"  🔹 Avg RMSE: {avg_rmse:.4f}")
-    print(f"  🔹 Avg MAPE: {avg_mape:.2%}")
-    print(f"  🔹 Avg R²  : {avg_r2:.4f}")
-    print(f"  🔹 Est. Epochs: {avg_best_epoch}")
-    print("=" * 45)
+        print("\n🏆 Cross-Validation Performance Summary:")
+        print("=" * 50)
+        print(f"  🔹 Avg MAE          : {avg_mae:.4f}")
+        print(f"  🔹 Avg RMSE         : {avg_rmse:.4f}")
+        print(f"  🔹 Avg Direction Acc: {avg_da:.2%} {'✅' if avg_da > 0.55 else '⚠️'}")
+        print(f"  🔹 Avg MASE         : {avg_mase:.4f} {'✅' if avg_mase < 1 else '⚠️'}")
+        print(f"  🔹 Avg Profit Factor: {avg_pf:.2f} {'✅' if avg_pf > 1 else '⚠️'}")
+        print(f"  🔹 Est. Epochs      : {avg_best_epoch}")
+        print("=" * 50)
+    else:
+        print("\n⚠️ No folds completed - skipping summary metrics.")
 
     # --- 4. Final Training (All Data) ---
     print(f"\n📦 Training Final Model on ALL DATA (Epochs={avg_best_epoch})...")
@@ -219,7 +284,7 @@ def train():
     final_tft = TemporalFusionTransformer.from_dataset(
         final_training,
         learning_rate=LEARNING_RATE,
-        hidden_size=48, attention_head_size=4, dropout=0.3, hidden_continuous_size=16,
+        hidden_size=32, attention_head_size=4, dropout=0.3, hidden_continuous_size=16,  # ✅ Consistent with CV
         output_size=7, loss=QuantileLoss(),
     )
     
@@ -236,14 +301,21 @@ def train():
     # --- 5. Prediction & Upload (เพิ่มส่วนนี้ให้ครับ ไม่งั้นข้อมูลไม่ขึ้น Dashboard) ---
     print("\n🔮 Generating Forecast for Tomorrow...")
     
-    # Predict วันถัดไป
+    # Predict วันถัดไป - ✅ ใช้ DataLoader แทน DataFrame
     last_time_idx = df['time_idx'].max()
-    encoder_data = df[df['time_idx'] > (last_time_idx - MAX_ENCODER_LENGTH * 2)]
+    encoder_data = df[df['time_idx'] > (last_time_idx - MAX_ENCODER_LENGTH * 2)].copy()
     
-    # [FIX] Use mode="prediction" to get denormalized values automatically
-    # return_x=True is not compatible with mode="prediction" in some versions, 
-    # but we just need the value here.
-    prediction_result = final_tft.predict(encoder_data, mode="prediction", return_x=False)
+    # ✅ FIX: สร้าง DataLoader จาก TimeSeriesDataSet
+    prediction_dataset = TimeSeriesDataSet.from_dataset(
+        final_training, 
+        encoder_data, 
+        predict=True, 
+        stop_randomization=True
+    )
+    prediction_dl = prediction_dataset.to_dataloader(train=False, batch_size=BATCH_SIZE, num_workers=0)
+    
+    # ทำนาย
+    prediction_result = final_tft.predict(prediction_dl, mode="prediction")
     
     # Prediction result is usually a tensor of shape [batch, prediction_length]
     # We take the last one (latest data)

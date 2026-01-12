@@ -38,6 +38,59 @@ An end-to-end **Data Engineering & Data Science** project for forecasting the **
 
 ---
 
+## 🏛 Architecture
+
+```mermaid
+flowchart LR
+    subgraph Sources["📡 Data Sources"]
+        API1[Yahoo Finance]
+        API2[FRED API]
+        API3[BOT API]
+    end
+
+    subgraph Airflow["⚡ Apache Airflow"]
+        DAG[Daily Pipeline]
+    end
+
+    subgraph BigQuery["☁️ BigQuery Lakehouse"]
+        Bronze["🥉 Bronze\n(Raw Data)"]
+        Silver["🥈 Silver\n(Cleaned)"]
+        Gold["🥇 Gold\n(Features)"]
+    end
+
+    subgraph ML["🤖 ML Pipeline"]
+        TFT["TFT Model\n(Walk-Forward CV)"]
+        Predict["Predictions"]
+    end
+
+    subgraph Output["📊 Output"]
+        Dashboard[Streamlit]
+        BQ_Pred[(fx_predictions)]
+    end
+
+    API1 --> DAG
+    API2 --> DAG
+    API3 --> DAG
+    DAG --> Bronze --> Silver --> Gold
+    Gold --> TFT --> Predict
+    Predict --> BQ_Pred --> Dashboard
+```
+
+---
+
+## 📈 Model Performance
+
+| Metric | Fold 1 | Fold 2 | Average |
+| :--- | :---: | :---: | :---: |
+| **Direction Accuracy** | 63.54% ✅ | 37.78% | 50.66% |
+| **MASE** | 0.49 ✅ | 1.77 | 1.13 |
+| **Profit Factor** | 1.35 ✅ | 0.50 | 0.93 |
+| **MAE** | 0.0625 | 0.2196 | 0.1410 |
+
+> **Validation Strategy**: Walk-Forward Cross-Validation (2 folds, 60 trading days each)
+
+---
+
 ## 📂 Directory Structure
 
 ```text
